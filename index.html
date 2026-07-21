@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<meta name="color-scheme" content="light only">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vichima Consultores | Consultoría Estratégica Premium</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+       
+        :root {
+            /* --- ESTA ES LA LÍNEA MÁGICA QUE ARREGLA EL ANDROID --- */
+            color-scheme: light; 
+            
+            /* Aquí siguen tus colores originales... */
+            --azul-premium: #002855;
+            --dorado-lujo: #D4AF37;
+            --dorado-brillante: #F9E076;
+            --blanco-puro: #FFFFFF;
+            --whatsapp-green: #25D366;
+        }
+
+        /* Y justo debajo, agregamos esto para forzar fondo blanco */
+html, body {
+            /* 1. Fix de Modo Oscuro (Fondo blanco a la fuerza) */
+            background-color: #FFFFFF !important;
+            color: #002855 !important;
+
+            /* 2. AQUÍ ESTÁ TU FUENTE PREMIUM DE VUELTA */
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+
+            /* 3. Fix de Movimiento en Móvil (No tocar) */
+            overflow-x: hidden !important;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased; /* Hace que la letra se vea nítida en iPhone */
+        }
+           
+html, body {
+            overflow-x: hidden !important; /* CORTA lo que sobra a los lados */
+            max-width: 100%; /* Asegura que no sea más ancho que la pantalla */
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--blanco-puro); 
+            color: var(--azul-premium); 
+            scroll-behavior: smooth;
+        }        
+        .bg-azul-premium { background-color: var(--azul-premium); }
+        .text-azul-premium { color: var(--azul-premium); }
+        .text-dorado-lujo { color: var(--dorado-lujo); }
+        .text-dorado-brillante { color: var(--dorado-brillante); }
+        .border-dorado-lujo { border-color: var(--dorado-lujo); }
+        .border-dorado-suave { border-color: rgba(212, 175, 55, 0.3); }
+
+        .nav-link-custom { position: relative; transition: all 0.3s ease; cursor: pointer; display: inline-flex; align-items: center; }
+        .nav-link-custom:hover { color: var(--dorado-lujo); transform: scale(1.05); }
+        .nav-link-custom::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0;
+            background-color: var(--dorado-lujo); transition: width 0.3s ease;
+        }
+        .nav-link-custom:hover::after { width: 100%; }
+
+        .dropdown-redes, .dropdown-custom { position: relative; display: flex; align-items: center; height: 40px; }
+        .dropdown-content {
+            display: none; position: absolute; top: 35px; left: 50%; transform: translateX(-50%);
+            background-color: white; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+            z-index: 100; border-radius: 12px; border-top: 3px solid var(--dorado-lujo); padding: 10px 0;
+        }
+        .dropdown-redes:hover .dropdown-content, .dropdown-custom:hover .dropdown-content { display: block; }
+        .dropdown-item { padding: 12px 20px; display: flex; align-items: center; gap: 10px; color: var(--azul-premium); font-size: 10px; font-weight: bold; transition: all 0.2s; cursor: pointer; }
+        .dropdown-item:hover { background-color: #f8fafc; color: var(--dorado-lujo); }
+
+        .btn-dorado {
+            background: linear-gradient(135deg, var(--dorado-lujo), var(--dorado-brillante));
+            color: var(--azul-premium); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); transition: all 0.3s ease;
+        }
+        .btn-dorado:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); }
+
+        .premium-card { 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 1px solid #f0f0f0; 
+            background: white; 
+            position: relative; 
+            overflow: hidden; 
+            z-index: 1; 
+        }
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%; 
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(212, 175, 55, 0.3),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: none; 
+            pointer-events: none;
+        }
+        .premium-card:hover::before { 
+            left: 150%; 
+            transition: all 0.6s ease; 
+        }
+        .premium-card:hover { 
+            transform: translateY(-12px); 
+            border-color: var(--dorado-lujo); 
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .view-section { display: none; opacity: 0; transition: opacity 0.4s ease-in-out; }
+        .view-section.active { display: block; opacity: 1; }
+
+        .input-premium { width: 100%; padding: 1.2rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; outline: none; transition: all 0.3s; }
+        .input-premium:focus { border-color: var(--dorado-lujo); background: white; }
+
+        #mobile-menu { 
+            position: fixed; 
+            top: 0; 
+            right: 0; 
+            width: 100%; 
+            height: 100vh; 
+            background: white; 
+            z-index: 200; 
+            transform: translateX(100%); 
+            transition: transform 0.3s ease-in-out; 
+        }
+        #mobile-menu.menu-active { transform: translateX(0); }
+
+        .faq-item { border-bottom: 1px solid #edf2f7; }
+        .faq-question { width: 100%; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #fcfcfc; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 1.5rem; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); color: var(--dorado-lujo); }
+
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px;
+            background-color: var(--whatsapp-green); color: #FFF; border-radius: 50px;
+            text-align: center; font-size: 30px; box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; animation: pulse-green 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #128C7E; }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .timeline-dot { width: 20px; height: 20px; background: var(--dorado-lujo); border-radius: 50%; position: relative; z-index: 10; flex-shrink: 0; }
+        .timeline-line { position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: #e2e8f0; }
+        .study-badge { background: #f8fafc; border-left: 4px solid var(--dorado-lujo); padding: 15px; border-radius: 0 12px 12px 0; transition: all 0.3s; }
+        .study-badge:hover { background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transform: translateX(5px); }
+        
+        .value-card { transition: all 0.3s ease; border: 1px solid #f0f0f0; }
+        .value-card:hover { transform: translateY(-5px); border-color: var(--dorado-lujo); background-color: #fffbeb; }
+        /* --- NUEVAS ANIMACIONES (LLEGANDO DE LOS LADOS) --- */
+        
+        /* 1. Base invisible */
+        .scroll-item {
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.17, 0.55, 0.55, 1); /* Movimiento lento y elegante */
+            will-change: transform, opacity;
+        }
+
+        /* 2. Viene de la IZQUIERDA */
+        .from-left { transform: translateX(-80px); }
+
+        /* 3. Viene de la DERECHA */
+        .from-right { transform: translateX(80px); }
+
+        /* 4. Viene de ABAJO (Para títulos) */
+        .from-bottom { transform: translateY(50px); }
+
+        /* 5. ESTADO FINAL (Visible) */
+        .scroll-active {
+            opacity: 1 !important;
+            transform: translate(0, 0) !important;
+        }
+
+/* --- CORRECCIÓN PARA MÓVILES PEQUEÑOS --- */
+        @media (max-width: 380px) {
+            /* 1. Reducir márgenes laterales en pantallas muy angostas */
+            .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl {
+                padding-left: 1rem !important; /* px-4 */
+                padding-right: 1rem !important;
+            }
+
+            /* 2. Ajustar títulos gigantes */
+            h1, h2.text-5xl, h2.text-6xl {
+                font-size: 2.5rem !important; /* Reduce los títulos enormes */
+                line-height: 1.1 !important;
+            }
+
+            /* 3. Evitar que los botones se rompan */
+            .btn-dorado, button {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+                font-size: 0.7rem !important; /* Texto un pelín más chico */
+                white-space: nowrap; /* Prohíbe que el texto se parta en dos líneas */
+                width: 100%; /* Que ocupen todo el ancho disponible */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            /* 4. Ajustar el logo para que no choque con el menú */
+            nav img {
+                height: 3rem !important; /* Logo más pequeño en móviles mini */
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <a href="https://wa.me/50663743172" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i data-lucide="message-circle" class="w-8 h-8"></i>
+    </a>
+<nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex justify-between items-center">
+            
+            <div class="flex items-center cursor-pointer flex-shrink-0 mr-6" onclick="navegar('inicio')">
+                <img src="logo.png" alt="Vichima Logo" class="h-16 md:h-24 w-auto object-contain">
+            </div>
+
+            <div class="hidden xl:flex space-x-5 text-[10px] font-extrabold uppercase tracking-widest text-azul-premium items-center">
+                <a onclick="navegar('inicio')" class="nav-link-custom">Inicio</a>
+                
+                <div class="dropdown-custom">
+                    <span class="nav-link-custom">Conózcanos</span>
+                    <div class="dropdown-content">
+                        <a onclick="navegar('historia')" class="dropdown-item"><i data-lucide="book-open" class="w-4 h-4"></i> Historia</a>
+                        <a onclick="navegar('quienes-somos')" class="dropdown-item"><i data-lucide="users" class="w-4 h-4"></i> Quiénes Somos</a>
+                        <a onclick="navegar('equipo')" class="dropdown-item"><i data-lucide="briefcase" class="w-4 h-4"></i> Equipo</a>
+                    </div>
+                </div>
+
+                <a onclick="navegar('inicio', 'servicios')" class="nav-link-custom">Servicios</a>
+
+                <a onclick="navegar('complementarios')" class="nav-link-custom font-bold">S. Complem.</a>
+                
+                <a onclick="navegar('cafe')" class="nav-link-custom font-bold text-dorado-lujo"><i data-lucide="coffee" class="w-3 h-3 mr-1 inline"></i>Café</a>
+                
+                <a onclick="navegar('oficinas')" class="nav-link-custom font-bold text-dorado-lujo"><i data-lucide="building" class="w-3 h-3 mr-1 inline"></i>Oficinas</a>
+
+                <a onclick="navegar('international')" class="nav-link-custom font-bold text-azul-premium flex items-center gap-1 border border-gray-200 px-2 py-1 rounded-md hover:border-dorado-lujo hover:bg-slate-50 transition-all">
+                    <i data-lucide="globe" class="w-3 h-3 text-dorado-lujo"></i> USA
+                </a>
+
+                <div class="dropdown-redes">
+                    <span class="nav-link-custom">Redes</span>
+                    <div class="dropdown-content">
+                        <a href="https://facebook.com" target="_blank" class="dropdown-item"><i data-lucide="facebook" class="w-4 h-4"></i> Facebook</a>
+                        <a href="https://instagram.com" target="_blank" class="dropdown-item"><i data-lucide="instagram" class="w-4 h-4"></i> Instagram</a>
+                        <a href="https://linkedin.com" target="_blank" class="dropdown-item"><i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn</a>
+                    </div>
+                </div>
+
+                <a onclick="navegar('contacto')" class="nav-link-custom font-bold">Contacto</a>
+
+                <a href="https://wa.me/50663743172" class="btn-dorado px-5 py-2.5 rounded-full font-bold text-[9px] uppercase tracking-widest transition shadow-md hover:shadow-lg whitespace-nowrap">
+                    Agendar Cita
+                </a>
+            </div>
+
+            <button class="xl:hidden text-azul-premium" onclick="toggleMenu()">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] menu-hidden md:hidden flex flex-col p-8 overflow-y-auto">
+        <div class="flex justify-end mb-12">
+            <button onclick="toggleMenu()"><i data-lucide="x" class="w-10 h-10 text-gray-400"></i></button>
+        </div>
+        <div class="flex flex-col space-y-8 text-2xl font-extrabold text-azul-premium uppercase tracking-tighter">
+            <a onclick="navegar('inicio')" class="cursor-pointer">Inicio</a>
+            
+            <div class="flex flex-col space-y-4">
+                <p class="text-[10px] text-gray-400 tracking-widest uppercase">Conózcanos</p>
+                <a onclick="navegar('historia')" class="pl-4 text-xl cursor-pointer">Historia</a>
+                <a onclick="navegar('quienes-somos')" class="pl-4 text-xl cursor-pointer">Quiénes Somos</a>
+                <a onclick="navegar('equipo')" class="pl-4 text-xl cursor-pointer">Equipo</a>
+            </div>
+
+            <a onclick="navegar('inicio', 'servicios')" class="cursor-pointer">Servicios</a>
+
+            <a onclick="navegar('complementarios')" class="text-dorado-lujo cursor-pointer">S. Complementarios</a>
+            <a onclick="navegar('cafe')" class="text-dorado-lujo cursor-pointer font-bold">Café VICHIMA</a>
+<a onclick="navegar('oficinas')" class="text-dorado-lujo cursor-pointer font-bold">Oficinas</a>
+<a onclick="navegar('international')" class="text-dorado-lujo cursor-pointer font-bold flex items-center gap-2">
+    <i data-lucide="globe" class="w-5 h-5"></i> VICHIMA International
+</a>
+            <a onclick="navegar('contacto')" class="text-dorado-lujo cursor-pointer">Contacto</a>
+            <div class="pt-8 border-t border-gray-100">
+                <p class="text-[10px] text-gray-400 mb-4 tracking-widest uppercase">Redes Sociales</p>
+                <div class="flex space-x-8 text-dorado-lujo">
+                    <a href="https://facebook.com" target="_blank"><i data-lucide="facebook" class="w-8 h-8"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i data-lucide="instagram" class="w-8 h-8"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i data-lucide="linkedin" class="w-8 h-8"></i></a>
+                </div>
+            </div>
+            <a href="https://wa.me/50663743172" class="btn-dorado py-5 rounded-2xl text-center text-sm uppercase">WhatsApp Directo</a>
+        </div>
+    </div>
+
+    <div id="view-inicio" class="view-section active">
+        <section id="inicio" class="relative pt-48 pb-20 lg:pt-64 lg:pb-32 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">VICHIMA Consultores Contables S.A.</span>
+                  <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-azul-premium leading-tight mt-4">Hacemos crecer la <span class="text-dorado-lujo">economía</span> de su empresa</h1>
+                    <p class="mt-8 text-lg text-gray-500 leading-relaxed max-w-xl">Hacer crecer la economía de su empresa es nuestro compromiso.</p>
+                </div>
+                <div class="hidden lg:block relative p-4">
+                    <img src="hero-vichima.jpg" class="relative rounded-[50px] shadow-2xl border-b-8 border-dorado-lujo w-full h-auto object-cover" alt="Vichima Consultores Estrategia">
+                </div>
+            </div>
+        </section>
+
+<section class="py-12 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-azul-premium rounded-[40px] p-10 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-dorado-lujo opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+            
+            <div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
+                <span class="bg-dorado-lujo/20 text-dorado-brillante px-4 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase mb-6 inline-block border border-dorado-lujo/30">
+                    Declaración de Cumplimiento
+                </span>
+                
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight">
+                    La transparencia no es una promesa, <br><span class="text-dorado-lujo">es un principio innegociable.</span>
+                </h3>
+
+                <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-8 text-justify md:text-center">
+                    En <strong>VICHIMA Consultores S.A.</strong> operamos bajo estrictos estándares de cumplimiento alineados con la normativa de la <strong>SUGEF</strong> (Superintendencia General de Entidades Financieras) en materia de prevención de legitimación de capitales, financiamiento al terrorismo y gestión de riesgos.
+                </p>
+
+                <div class="bg-white/10 border border-white/10 p-6 md:p-10 rounded-[40px] mb-8 backdrop-blur-sm w-full text-left">
+                    <p class="text-white font-bold mb-6 flex items-start gap-4">
+                        <span class="text-2xl">💼</span> 
+                        <span class="text-lg">Nuestro compromiso institucional es absoluto:</span>
+                    </p>
+                    
+                    <p class="text-gray-300 text-sm mb-6 md:pl-12">
+                        Ni nuestra firma, ni ninguno de nuestros más de <span class="text-white font-bold">1,200 clientes</span> en Costa Rica, mantiene, administra o participa en operaciones relacionadas con:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:pl-12 mb-8">
+                        <div class="flex items-center gap-3 text-white text-sm font-medium">
+                            <i data-lucide="shield-check" class="text-dorado-lujo w-5 h-5"></i> Narcotráfico
+                        </div>
+                        <div class="flex items-center gap-3 text-white text-sm font-medium">
+                            <i data-lucide="shield-check" class="text-dorado-lujo w-5 h-5"></i> Terrorismo
+                        </div>
+                        <div class="flex items-center gap-3 text-white text-sm font-medium">
+                            <i data-lucide="shield-check" class="text-dorado-lujo w-5 h-5"></i> Legitimación de capitales
+                        </div>
+                        <div class="flex items-center gap-3 text-white text-sm font-medium">
+                            <i data-lucide="shield-check" class="text-dorado-lujo w-5 h-5"></i> Actividades ilícitas
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 border-t border-white/10 pt-8">
+                        <p class="text-gray-300 text-sm flex items-start gap-4">
+                            <span class="text-xl">🔍</span> 
+                            <span>Implementamos procesos robustos de <strong>debida diligencia, conocimiento del cliente (KYC) y monitoreo continuo</strong>, asegurando la integridad, trazabilidad y legalidad de cada operación.</span>
+                        </p>
+                        <p class="text-dorado-brillante font-bold flex items-start gap-4 text-base italic">
+                            <span class="text-xl">👉</span> 
+                            <span>En VICHIMA, el cumplimiento no es solo normativa... es la base de la confianza que construimos desde 1996.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/20 pt-6 w-full text-center">
+                    <p class="text-white font-black tracking-widest uppercase text-lg">VICHIMA Consultores S.A.</p>
+                    <p class="text-dorado-lujo font-bold text-[10px] md:text-xs mt-1 uppercase tracking-[0.2em]">Liderazgo, confianza y visión empresarial</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+                <div class="bg-white p-12 rounded-[40px] shadow-sm border-l-8 border-dorado-lujo">
+                    <h3 class="text-2xl font-black uppercase mb-6 tracking-tighter" style="color: var(--dorado-lujo) !important;">Nuestra Visión</h3>
+                    <p class="text-gray-600 leading-relaxed">Posicionarnos como la primera opción en el mercado para nuestros clientes actuales y futuros, siendo el complemento ideal para hacer equipo con ellos y llevar sus negocios a un crecimiento económico sostenido bajo el principio ganar-ganar.</p>
+                </div>
+                <div class="bg-white p-12 rounded-[40px] shadow-sm border-l-8 border-dorado-lujo">
+                    <h3 class="text-2xl font-black uppercase mb-6 tracking-tighter" style="color: var(--dorado-lujo) !important;">Nuestra Misión</h3>
+                    <p class="text-gray-600 leading-relaxed">Hacer crecer la economía de nuestros clientes actuales y futuros.</p>
+                </div>
+            </div>
+        </section>
+<section class="py-12 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="bg-azul-premium rounded-[40px] p-10 lg:p-16 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-dorado-lujo opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+            
+            <div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
+                <span class="bg-dorado-lujo/20 text-dorado-brillante px-4 py-1.5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase mb-6 inline-block border border-dorado-lujo/30">
+                    Aviso Importante
+                </span>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight">
+                    No basta con cumplir... <br><span class="text-dorado-lujo">hay que anticiparse.</span>
+                </h3>
+                <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-8 text-justify md:text-center">
+                    En un entorno donde el riesgo financiero y regulatorio crece cada día, en <strong>VICHIMA Consultores S.A.</strong> contamos con un Oficial de Cumplimiento especializado, alineado con la normativa de SUGEF, que garantiza que cada operación de nuestros clientes esté protegida, supervisada y respaldada bajo los más altos estándares.
+                </p>
+
+                <div class="bg-white/10 border border-white/10 p-6 md:p-8 rounded-3xl mb-8 backdrop-blur-sm max-w-2xl mx-auto text-left">
+                    <p class="text-white font-bold mb-4 flex items-start gap-3">
+                        <span class="text-2xl">💼</span> 
+                        <span>Esto no es solo cumplimiento… es seguridad, reputación y continuidad empresarial.</span>
+                    </p>
+                    <p class="text-gray-300 text-sm mb-4 pl-9">
+                        Las empresas que entienden esto no buscan solo contadores… buscan aliados estratégicos que las protejan y las impulsen.
+                    </p>
+                    <p class="text-dorado-brillante font-bold flex items-start gap-3">
+                        <span class="text-2xl">👉</span> 
+                        <span>En VICHIMA convertimos el cumplimiento en una verdadera ventaja competitiva.</span>
+                    </p>
+                </div>
+
+                <div class="border-t border-white/20 pt-6">
+                    <p class="text-white font-black tracking-widest uppercase text-lg">VICHIMA Consultores S.A.</p>
+                    <p class="text-dorado-lujo font-bold text-xs mt-1 uppercase tracking-wider">Desde 1996 | Liderazgo, confianza y visión empresarial</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="servicios" class="py-24">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <h2 class="text-4xl font-extrabold mb-16 italic" style="color: var(--dorado-lujo) !important;">Ingeniería Estratégica</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="premium-card p-10 rounded-[32px]">
+                        <div class="w-14 h-14 bg-azul-premium rounded-2xl flex items-center justify-center text-dorado-lujo mb-6 mx-auto"><i data-lucide="calculator"></i></div>
+                        <h3 class="text-xl font-extrabold mb-4 uppercase tracking-tighter">Contabilidad Especializada</h3>
+                        <a onclick="navegar('detalle-contabilidad')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest hover:underline cursor-pointer">Conocer más</a>
+                    </div>
+                    <div class="premium-card p-10 rounded-[32px]">
+                        <div class="w-14 h-14 bg-azul-premium rounded-2xl flex items-center justify-center text-dorado-lujo mb-6 mx-auto"><i data-lucide="trending-up"></i></div>
+                        <h3 class="text-xl font-extrabold mb-4 uppercase tracking-tighter">Asesoría Empresarial a Gran Escala</h3>
+                        <a onclick="navegar('detalle-asesoria')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest hover:underline cursor-pointer">Conocer más</a>
+                    </div>
+                    <div class="premium-card p-10 rounded-[32px]">
+                        <div class="w-14 h-14 bg-azul-premium rounded-2xl flex items-center justify-center text-dorado-lujo mb-6 mx-auto"><i data-lucide="bar-chart-3"></i></div>
+                        <h3 class="text-xl font-extrabold mb-4 uppercase tracking-tighter">Dirección Análisis Financiero</h3>
+                        <a onclick="navegar('detalle-financiero')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest hover:underline cursor-pointer">Conocer más</a>
+                    </div>
+                    <div class="premium-card p-10 rounded-[32px]">
+                        <div class="w-14 h-14 bg-azul-premium rounded-2xl flex items-center justify-center text-dorado-lujo mb-6 mx-auto"><i data-lucide="search-check"></i></div>
+                        <h3 class="text-xl font-extrabold mb-4 uppercase tracking-tighter">Diagnóstico Empresarial</h3>
+                        <a onclick="navegar('detalle-diagnostico')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest hover:underline cursor-pointer">Conocer más</a>
+                    </div>
+                    <div class="premium-card p-10 rounded-[32px]">
+                        <div class="w-14 h-14 bg-azul-premium rounded-2xl flex items-center justify-center text-dorado-lujo mb-6 mx-auto"><i data-lucide="file-text"></i></div>
+                        <h3 class="text-xl font-extrabold mb-4 uppercase tracking-tighter">Facturación Electrónica</h3>
+                        <a onclick="navegar('detalle-facturacion')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest hover:underline cursor-pointer">Conocer más</a>
+                    </div>
+                    <div class="premium-card p-10 rounded-[32px] flex flex-col justify-center border-2 border-dashed border-dorado-lujo">
+                        <h3 class="text-xl font-extrabold mb-4 uppercase tracking-tighter">¿Desea asesoría personalizada?</h3>
+                        <button onclick="navegar('contacto')" class="btn-dorado py-4 rounded-xl font-bold uppercase text-xs">✅ HACER UNA PREGUNTA</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">FAQ</span>
+                    <h2 class="text-4xl font-extrabold mt-2" style="color: var(--dorado-lujo) !important;">Descubre lo más importante</h2>
+                </div>
+
+                <div class="bg-white rounded-[40px] shadow-sm overflow-hidden border border-gray-100">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <button class="faq-question">
+                            <span class="font-bold text-azul-premium">¿Porqué debería llevar mi contabilidad y/o la de mi empresa con VICHIMA CONSULTORES?</span>
+                            <i data-lucide="chevron-down" class="faq-icon transition-transform"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed">El poder llevar la contabilidad con Vichima Consultores ofrece beneficios importantes, al poseer más de 30 años de experiencia y un equipo de trabajo especializado en contabilidad fiscal, financiera, administrativa y estratégica. Se obtiene un asesoramiento detallado y completo que incluye tecnología avanzada, asesoría legal y asesoría integral, te brinda tranquilidad y el soporte necesario para que te enfocues en hacer crecer tu negocio.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <button class="faq-question">
+                            <span class="font-bold text-azul-premium">¿Que es un análisis financiero y porqué mi empresa lo necesita?</span>
+                            <i data-lucide="chevron-down" class="faq-icon transition-transform"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed">Un análisis financiero permite evaluar la salud económica de su empresa mediante el estudio de sus estados financieros, permitiendo tomar decisiones informadas sobre inversiones, costos y proyecciones de crecimiento.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <button class="faq-question">
+                            <span class="font-bold text-azul-premium">¿Cómo puede ayudarme VICHIMA CONSULTORES a gestionar y mejorar el talento humano?</span>
+                            <i data-lucide="chevron-down" class="faq-icon transition-transform"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed">Implementamos procesos de reclutamiento, evaluación de desempeño y climas organizacionales que aseguran que su equipo esté alineado con los objetivos estratégicos de crecimiento de la empresa.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <button class="faq-question">
+                            <span class="font-bold text-azul-premium">¿Está mi empresa en una situación que requiera un diagnóstico y una auditoría externa?</span>
+                            <i data-lucide="chevron-down" class="faq-icon transition-transform"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed">Si ha notado estancamiento en sus utilidades o falta de claridad en sus flujos de caja, un diagnóstico externo es vital para detectar fugas de capital y optimizar la operación.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <button class="faq-question">
+                            <span class="font-bold text-azul-premium">¿Qué mejoras tendría si contrato asesoría en mercadeo y gestión de marca?</span>
+                            <i data-lucide="chevron-down" class="faq-icon transition-transform"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed">Su empresa logrará un posicionamiento premium en el mercado, aumentando el valor percibido por sus clientes y facilitando la captación de nuevos negocios a gran escala.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <button class="faq-question">
+                            <span class="font-bold text-azul-premium">¿Porqué debería elegir VICHIMA ELECTRÓNICA para mi facturación?</span>
+                            <i data-lucide="chevron-down" class="faq-icon transition-transform"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="text-gray-500 text-sm leading-relaxed">Ofrecemos una plataforma robusta, segura y totalmente integrada con los requisitos de Hacienda, garantizando agilidad y soporte técnico continuo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-historia" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-32">
+                    <div>
+                        <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Nuestras Raíces</span>
+                        <h2 class="text-5xl font-extrabold text-azul-premium mt-4 mb-8">El Inicio de un <br><span class="text-dorado-lujo">Sueño Generaleño</span></h2>
+                        <p class="text-gray-600 leading-relaxed text-lg italic border-l-4 border-dorado-lujo pl-6">
+                            "En 1996, un joven entusiasta inició lo que hoy es un estandarte de éxito empresarial..."
+                        </p>
+                    </div>
+                    <div class="relative">
+                        <img src="historia-1.jpg" alt="Inicios Vichima" class="rounded-[40px] shadow-2xl w-full h-auto lg:h-[600px] object-cover border-b-8 border-dorado-lujo">
+                        <div class="absolute -bottom-6 -right-6 bg-azul-premium text-white p-6 rounded-2xl shadow-xl">
+                            <p class="text-sm font-bold uppercase tracking-widest text-dorado-lujo">Desde 1996</p>
+                            <p class="text-xs">Construyendo Excelencia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-[60px] p-12 lg:p-20 mb-32">
+                    <div class="max-w-4xl mx-auto">
+                        <h3 class="text-3xl font-extrabold text-center mb-16">Una historia de <span class="text-dorado-lujo">Esfuerzo Permanente</span></h3>
+                        <div class="relative space-y-12">
+                            <div class="timeline-line"></div>
+                            <div class="flex gap-8 relative">
+                                <div class="timeline-dot mt-2"></div>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-2">Los Primeros Pasos</h4>
+                                    <p class="text-gray-600">Antes de la consultoría, nuestro fundador vendió pan casero y tamales, fue recolector de café y guarda de seguridad. Una base de humildad que forjó su carácter.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-8 relative">
+                                <div class="timeline-dot mt-2"></div>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-2">Experiencia en Sectores</h4>
+                                    <p class="text-gray-600">Trabajó 5 años en el gobierno y en el sector privado, acumulando la visión necesaria para entender la estructura empresarial desde todos sus ángulos.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-8 relative">
+                                <div class="timeline-dot mt-2"></div>
+                                <div>
+                                    <h4 class="font-bold text-xl mb-2">La Primera Oficina</h4>
+                                    <p class="text-gray-600">Aquí inició la construcción del futuro que anhelaba. Un pequeño espacio que se convirtió en el motor de miles de empresas hoy día.</p>
+                                    <img src="primera-oficina.jpg" alt="Primera Oficina" class="mt-6 rounded-2xl shadow-lg border-2 border-white w-full max-w-md h-auto lg:h-[450px] object-cover">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ceo-section" class="grid lg:grid-cols-12 gap-16 items-start">
+                    
+                    <div class="lg:col-span-5 relative lg:sticky lg:top-32">
+                        <img src="ceo-victor.jpg" alt="Victor Chinchilla Mata CEO" class="rounded-[50px] shadow-2xl border-t-8 border-dorado-lujo w-full h-auto lg:h-[750px] object-cover">
+                        
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border-l-4 border-azul-premium max-w-xs hidden md:block">
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Nivel Actual</p>
+                            <p class="text-azul-premium font-bold text-sm">Doctorado en Administración de Empresas (En curso)</p>
+                            <p class="text-xs text-gray-500">Universidad de Toluca, México.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-12">
+                        
+                        <div>
+                            <h3 class="text-4xl font-extrabold text-azul-premium uppercase tracking-tighter mb-2">Victor Chinchilla Mata</h3>
+                            <p class="text-dorado-lujo font-bold tracking-widest uppercase text-sm mb-6">Fundador & CEO Global</p>
+                            
+                            <div class="bg-slate-50 p-8 rounded-[30px] border border-gray-100 shadow-sm">
+                                <h4 class="flex items-center gap-2 font-bold text-azul-premium mb-4 text-lg">
+                                    <i data-lucide="briefcase" class="text-dorado-lujo"></i> Experiencia Laboral y Profesional
+                                </h4>
+                                <p class="text-gray-600 leading-relaxed text-justify text-sm">
+                                    Director Ejecutivo C.E.O. Propietario y Fundador desde hace más de 30 años y más de 1,200 empresas en cartera de clientes en todo el territorio nacional de <strong>VICHIMA Consultores S.A.</strong>, y <strong>VICHIMA INTERNATIONAL CONSULTANTS LLC</strong> en ORLANDO FLORIDA USA. Empresa líder en Costa Rica y en el Estado de Florida en los Estados Unidos de América, en el sector de Servicios Especializados Empresariales. Experto en temas Tributarios, Experto en conducta de las personas y Experto en la Administración de Empresas Comerciales de Productos y o Servicios y de Economía Social, desde emprendedores hasta empresas de alta gama.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-2xl font-black uppercase mb-6 border-b-2 border-dorado-lujo inline-block pb-2 text-azul-premium">Formación Académica</h4>
+                            
+                            <div class="mb-6 bg-azul-premium text-white p-5 rounded-2xl shadow-lg flex items-start gap-4">
+                                <i data-lucide="graduation-cap" class="text-dorado-lujo w-8 h-8 flex-shrink-0 mt-1"></i>
+                                <div>
+                                    <p class="font-bold text-lg">Actualmente sacando Doctorado en Administración de Empresas</p>
+                                    <p class="text-gray-300 text-sm">Universidad de Toluca en México.</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+                                <div class="study-badge">
+                                    <p class="text-xs font-bold text-azul-premium">Maestrías y Especializaciones Internacionales</p>
+                                    <ul class="list-disc list-inside text-[11px] text-gray-600 mt-2 space-y-1">
+                                        <li>Master Level en Habilidades Bancarias y Financieras, Universidad de Illinois Chicago, Estados Unidos.</li>
+                                        <li>Maestría en Sociología, Universidad de California, Estados Unidos.</li>
+                                        <li>Licenciatura en Sociología, Universidad de California, Estados Unidos.</li>
+                                        <li>Maestría en Dirección Profesional de Empresas con énfasis en Mercadeo, Universidad FUNDEPOS, Costa Rica.</li>
+                                        <li>Especialización en Administración Ejecutiva de Empresas de Economía Social, Universidad Mondragón. España.</li>
+                                        <li>Especialización en Modelos Cooperativos Europeos, Escuela de Negocios GREDOS SAN DIEGO, Madrid. España.</li>
+                                        <li>Especialización en Gestión de la Innovación, Universidad Tecnológica Nacional, Buenos Aires. Argentina.</li>
+                                        <li>Especialización en Neuro Marketing, Universidad FUNDEPOS. Costa Rica.</li>
+                                        <li>Especialización en Práctica y Asesoría Tributaria, Universidad FUNDEPOS FAYCATAX, Costa Rica.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="study-badge">
+                                    <p class="text-xs font-bold text-azul-premium">Contaduría y Finanzas</p>
+                                    <ul class="list-disc list-inside text-[11px] text-gray-600 mt-2 space-y-1">
+                                        <li>Contador Público Autorizado, Colegio de Contadores Públicos de Costa Rica.</li>
+                                        <li>Contador Privado Incorporado, Colegio de Contadores Privados de Costa Rica.</li>
+                                        <li>Miembro de la Asociación Interamericana de Contadores Públicos.</li>
+                                        <li>Licenciatura en Contaduría Pública, Universidad Santa Lucia. Costa Rica.</li>
+                                        <li>Bachiller en Contaduría Pública, Universidad Castro Carazo. Costa Rica.</li>
+                                        <li>Diplomado en Contaduría Pública, Instituto de Tecnología Administrativa. Costa Rica.</li>
+                                        <li>Técnico Medio en Contabilidad, Colegio Técnico Profesional de Pérez Zeledón. Costa Rica.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="study-badge">
+                                    <p class="text-xs font-bold text-azul-premium">Coaching y Liderazgo</p>
+                                    <ul class="list-disc list-inside text-[11px] text-gray-600 mt-2 space-y-1">
+                                        <li>Certificación Internacional en Coach Ontológico, avalado por FLAPCO.ORG.</li>
+                                        <li>Coach Ontológico Certificado por Escuela COCREAR, Buenos Aires Argentina.</li>
+                                        <li>Diplomado en Coach Ontológico, Escuela COCREAR, Buenos Aires Argentina.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-2xl font-black uppercase mb-6 text-azul-premium">Trayectoria Docente</h4>
+                            <div class="bg-white border border-gray-200 p-6 rounded-[30px] shadow-sm">
+                                <p class="text-sm font-bold text-dorado-lujo uppercase tracking-widest mb-2">Profesor Universitario</p>
+                                <p class="text-gray-700 font-bold mb-4">Universidad UISIL, UCIARTE y UTC en Pérez Zeledón.</p>
+                                <p class="text-xs text-gray-500 leading-relaxed text-justify">
+                                    <strong>Materias impartidas:</strong> Todos los niveles de la enseñanza de la Contaduría Pública, Sistemas de Información Gerencial, Formulación y Evaluación de Proyectos Educativos, Matemática Financiera, Finanzas Avanzadas, Administración Pública, Mercados Internacionales, Sistemas Contables, Técnicas Presupuestarias, El Contador Público sus informes y la Ética. Presupuesto, Administración de Producción, Auditoria Operacional, Análisis y toma de decisiones financieras, Economía, Entorno Económico, Estadística, Elementos de Economía, Contabilidad de Costos, Estrategia de Mercado y Conducta del Consumidor, Política Económica, Estrategia Empresarial, Toma de Decisiones Gerenciales, Metodología de Investigación.
+                                </p>
+                                <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap gap-2">
+                                    <span class="bg-slate-100 text-azul-premium px-3 py-1 rounded-full text-[10px] font-bold">Seminarios de Tesis</span>
+                                    <span class="bg-slate-100 text-azul-premium px-3 py-1 rounded-full text-[10px] font-bold">Conferencista Internacional</span>
+                                    <span class="bg-slate-100 text-azul-premium px-3 py-1 rounded-full text-[10px] font-bold">Capacitador Vichima Academia</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-2xl font-black uppercase mb-6 text-azul-premium">Liderazgo Deportivo</h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl">
+                                    <i data-lucide="trophy" class="text-dorado-lujo w-5 h-5 mt-1"></i>
+                                    <p class="text-xs text-gray-600"><strong>Directivo Municipal Pérez Zeledón</strong> (Primera división fútbol CR).</p>
+                                </div>
+                                <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl">
+                                    <i data-lucide="medal" class="text-dorado-lujo w-5 h-5 mt-1"></i>
+                                    <p class="text-xs text-gray-600"><strong>Propietario Equipo Voleibol Masculino PZ</strong> (Liga de ascenso).</p>
+                                </div>
+                                <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl">
+                                    <i data-lucide="users" class="text-dorado-lujo w-5 h-5 mt-1"></i>
+                                    <p class="text-xs text-gray-600"><strong>Directivo Asociación de Ajedrez</strong> de Pérez Zeledón.</p>
+                                </div>
+                                <div class="flex items-start gap-3 p-4 bg-slate-50 rounded-2xl">
+                                    <i data-lucide="heart-handshake" class="text-dorado-lujo w-5 h-5 mt-1"></i>
+                                    <p class="text-xs text-gray-600"><strong>Patrocinador Oficial</strong> Voleibol PZ y Asoc. Árbitros de Voleibol CR.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="view-quienes-somos" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                    <div>
+                        <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Nuestra Esencia</span>
+                        <h2 class="text-5xl font-extrabold text-azul-premium mt-4 mb-8">Expertos en Crecimiento <span class="text-dorado-lujo">Empresarial</span></h2>
+                        <div class="text-gray-600 leading-relaxed space-y-6 text-sm md:text-base text-justify">
+                            <p>VICHIMA Consultores S.A. es una empresa de servicios, ubicada en San Isidro del General, Pérez Zeledón en San José de Costa Rica, dedicada a la Contaduría Pública y Privada, a la consultoría, asesoría y acompañamiento a empresas físicas o jurídicas de todo tamaño y tiempo de creación; en contabilidad fiscal donde somos expertos en temas tributarios, financieros, administrativos y estratégicos.</p>
+                            <p>Además, contamos con más de 12 servicios relacionados con el crecimiento acelerado de las economías de empresas de todo tamaño, que brindamos con nuestro personal experto para cada uno de nuestros clientes actuales y futuros. Somos su mejor elección para hacer equipo con usted y su organización.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="about-1.jpg" class="w-full h-48 md:h-64 object-cover rounded-3xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300" alt="Vichima Oficina">
+                        <img src="about-2.jpg" class="w-full h-48 md:h-64 object-cover rounded-3xl shadow-lg mt-8 transform hover:translate-y-2 transition-transform duration-300" alt="Vichima Reunión">
+                        <img src="about-3.jpg" class="w-full h-48 md:h-64 object-cover rounded-3xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300" alt="Vichima Equipo">
+                        <img src="about-4.jpg" class="w-full h-48 md:h-64 object-cover rounded-3xl shadow-lg mt-8 transform hover:translate-y-2 transition-transform duration-300" alt="Vichima Cliente">
+                    </div>
+                </div>
+
+                <div class="mb-32">
+                    <div class="text-center mb-12">
+                        <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Filosofía Corporativa</span>
+                        <h3 class="text-4xl font-extrabold text-azul-premium mt-2">Nuestros Valores</h3>
+                        <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Nuestra empresa se caracteriza por los valores profundamente arraigados en nuestro personal, para poder brindar los mejores servicios.</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="shield-check" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Honestidad</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="award" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Integridad</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="briefcase" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Responsabilidad</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="scale" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Independencia</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="thumbs-up" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Confianza</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="clock" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Disponibilidad</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="lock" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Confidencialidad</h4></div>
+                        <div class="value-card p-6 rounded-2xl bg-slate-50 text-center"><i data-lucide="heart-handshake" class="mx-auto mb-3 text-dorado-lujo w-8 h-8"></i><h4 class="font-bold text-azul-premium">Respeto</h4></div>
+                    </div>
+                </div>
+
+                <div class="bg-azul-premium rounded-[50px] p-12 md:p-20 text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Soluciones 360°</span>
+                        <h3 class="text-3xl md:text-4xl font-extrabold text-white mt-4 mb-16">Ecosistema de Servicios Integrales</h3>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-8 items-center justify-items-center">
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-1.png" alt="Servicio 1" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-2.png" alt="Servicio 2" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-3.png" alt="Servicio 3" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-4.png" alt="Servicio 4" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-5.png" alt="Servicio 5" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-6.png" alt="Servicio 6" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-7.png" alt="Servicio 7" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-8.png" alt="Servicio 8" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-9.png" alt="Servicio 9" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-10.png" alt="Servicio 10" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-11.png" alt="Servicio 11" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-12.png" alt="Servicio 12" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-13.png" alt="Servicio 13" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-14.png" alt="Servicio 14" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-15.png" alt="Servicio 15" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                            <div class="bg-white/10 p-4 rounded-2xl hover:bg-white/20 transition-all backdrop-blur-sm w-32 h-32 flex items-center justify-center border border-white/10 hover:border-dorado-lujo/50"><img src="logo-16.png" alt="Servicio 16" class="w-full h-full object-contain filter brightness-0 invert opacity-80 hover:opacity-100 hover:filter-none transition-all"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-contabilidad" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6">
+                <button onclick="navegar('inicio', 'servicios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver a Servicios
+                </button>
+                <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Servicios Premium</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-azul-premium mt-4 mb-8">Contabilidad Especializada</h2>
+                
+               
+
+                <div class="prose prose-lg text-gray-600 leading-relaxed mb-12">
+                    <p>Brindamos una contabilidad especializada y diferenciada gracias a que contamos con nuestro propio software, el cual está conformado con Inteligencia Artificial, mediante el cual es proporcionado el ciclo contable de cada empresa cliente, lo que nos permite ser una empresa líder en el mercado, así como gestionar de manera rápida y eficiente el proceso contable de cada uno de nuestros clientes.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Contabilidad Tributaria Integral.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Carga de Declaraciones Mensuales.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Asesoramiento y acompañamiento en cada decisión contable, de la mano con los mejores expertos.</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-16 pt-8 border-t border-gray-100">
+                    <button onclick="navegar('detalle-facturacion')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        <i data-lucide="chevron-left"></i> Facturación Electrónica
+                    </button>
+                    <button onclick="navegar('detalle-asesoria')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        Asesoría Empresarial <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-asesoria" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6">
+                <button onclick="navegar('inicio', 'servicios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver a Servicios
+                </button>
+                <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Servicios Premium</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-azul-premium mt-4 mb-8">Asesoría Empresarial de Gran Escala</h2>
+                
+
+                <div class="prose prose-lg text-gray-600 leading-relaxed mb-12">
+                    <p>Contamos con más de 30 años de experiencia en el mercado, con micro pequeñas y medianas empresas; con un currículum a la altura asesoramos empresas a gran escala en el mercado nacional e internacional, contable y financieramente somos la mejor opción para hacer equipo en la toma de decisiones de su empresa.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Análisis del ciclo contable, brindando datos íntegramente verídicos.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Asesoramiento y acompañamiento a gran escala.</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-16 pt-8 border-t border-gray-100">
+                    <button onclick="navegar('detalle-contabilidad')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        <i data-lucide="chevron-left"></i> Contabilidad Especializada
+                    </button>
+                    <button onclick="navegar('detalle-financiero')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        Dirección Análisis Financiero <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-financiero" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6">
+                <button onclick="navegar('inicio', 'servicios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver a Servicios
+                </button>
+                <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Servicios Premium</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-azul-premium mt-4 mb-8">Dirección Análisis Financiero</h2>
+                
+
+                <div class="prose prose-lg text-gray-600 leading-relaxed mb-12 space-y-6">
+                    <p>El análisis financiero es un proceso fundamental a nivel empresarial, en la práctica se encuentra integrado por un procesamiento completo de datos en un tiempo determinado, seguido por una revisión y diagnóstico de la situación de la empresa.</p>
+                    <p>Es necesario e importante para así poder tomar decisiones, evaluar el desempeño, elaborar presupuestos y previsiones financieras facilitando la planificación a corto y largo plazo, atraer inversores, cumplir normativas financieras y fiscales e identificar posibles riesgos financieros.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Revisión de ratios financieros, tendencias, comparaciones con el sector y análisis de variaciones.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Evaluación de la salud y el rendimiento financiero de nuestras empresas clientes.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Acompañamiento y recomendaciones personalizadas continuamente.</span>
+                    </div>
+<div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">
+                            Elaboración de estados financieros completos, apegados a normas internacionales de información financiera NIIF (Estado de situación, balance de resultados, estados de cambio en el patrimonio, flujos de efectivo, comparativos, notas a los estados financieros).
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-16 pt-8 border-t border-gray-100">
+                    <button onclick="navegar('detalle-asesoria')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        <i data-lucide="chevron-left"></i> Asesoría Empresarial
+                    </button>
+                    <button onclick="navegar('detalle-diagnostico')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        Diagnóstico Empresarial <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-diagnostico" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6">
+                <button onclick="navegar('inicio', 'servicios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver a Servicios
+                </button>
+                <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Servicios Premium</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-azul-premium mt-4 mb-8">Diagnóstico Empresarial</h2>
+                
+
+                <div class="space-y-4 mt-12">
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Analizar los registros contables para asegurar su integridad y escrupulosidad.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Verificar que los registros contables fueron elaborados de conformidad con los Principios de Contabilidad Generalmente Aceptados (PCGA).</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Revisión minuciosa de los registros financieros, sistemas internos de control y las políticas contables utilizadas en la empresa cliente.</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-16 pt-8 border-t border-gray-100">
+                    <button onclick="navegar('detalle-financiero')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        <i data-lucide="chevron-left"></i> Dirección Análisis Financiero
+                    </button>
+                    <button onclick="navegar('detalle-facturacion')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        Facturación Electrónica <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-facturacion" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6">
+                <button onclick="navegar('inicio', 'servicios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver a Servicios
+                </button>
+                <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Servicios Premium</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-azul-premium mt-4 mb-8">Facturación Electrónica</h2>
+                
+
+                <div class="prose prose-lg text-gray-600 leading-relaxed mb-12">
+                    <p>Tenemos a la disposición de nuestros clientes nuestro Cloud Software de facturación electrónica el cual es el complemento ideal para maximizar los resultados de su empresa, en conjunto con nuestros expertos reciba capacitación completa para su uso efectivo; permite la emisión, recepción, y reportes de facturas.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Acompañamiento y asesoría para el adecuado manejo del sistema de facturación.</span>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-dorado-lujo flex-shrink-0 mt-1"></i>
+                        <span class="text-lg text-azul-premium font-semibold">Soporte a manos de nuestro departamento encargado, con los mejores profesionales a su disposición.</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-16 pt-8 border-t border-gray-100">
+                    <button onclick="navegar('detalle-diagnostico')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        <i data-lucide="chevron-left"></i> Diagnóstico Empresarial
+                    </button>
+                    <button onclick="navegar('detalle-contabilidad')" class="flex items-center gap-2 text-azul-premium hover:text-dorado-lujo font-bold transition-colors">
+                        Contabilidad Especializada <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+<div id="view-complementarios" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16 md:mb-24 px-2"> <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Ecosistema VICHIMA</span>
+    
+    <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-azul-premium mt-4 mb-6 md:mb-8 leading-tight break-words">
+        Servicios Complementarios
+    </h2>
+    
+    <p class="text-gray-500 max-w-2xl mx-auto text-base md:text-lg px-4">
+        Soluciones integrales diseñadas para potenciar cada aspecto de su organización.
+    </p>
+</div>
+                <div class="space-y-32">
+                    <div class="flex flex-col items-center text-center space-y-4 bg-slate-50 p-12 rounded-[40px] border border-gray-100">
+                        <img src="logo-academia.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">Vichima Academia</h3>
+                        <p class="text-gray-600 max-w-3xl">Cursos y talleres avalados por <strong>FUNDEPOS</strong>. Potenciamos habilidades en mercadeo, ventas y liderazgo.</p>
+                        <button onclick="navegar('detalle-academia')" class="btn-dorado px-8 py-2 rounded-full font-bold text-xs uppercase tracking-widest mt-4 shadow-lg">Saber más</button>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <img src="logo-electronica.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">Vichima Electrónica</h3>
+                        <p class="text-gray-600 leading-relaxed max-w-3xl">Software en la nube para facturación, inventarios y cuentas por cobrar. 100% seguro y fácil de usar.</p>
+                        <button onclick="navegar('detalle-electronica')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                    </div>
+                    
+                    <div class="flex flex-col items-center text-center space-y-4 bg-slate-50 p-12 rounded-[40px] border border-gray-100">
+                        <img src="logo-contable.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">VICHIMA Contable</h3>
+                        <p class="text-gray-600 leading-relaxed max-w-3xl">Software con <strong>Inteligencia Artificial</strong> para operaciones contables en tiempo real. Automatización y precisión.</p>
+                        <button onclick="navegar('detalle-contable')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                    </div>
+
+                    <div class="bg-azul-premium text-white p-16 rounded-[50px] text-center flex flex-col items-center space-y-4 shadow-2xl relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                        <img src="logo-creative.png" alt="Logo" class="h-32 mb-2 filter brightness-0 invert relative z-10">
+                        <h3 class="text-3xl font-bold relative z-10">Vichima Creative</h3>
+                        <p class="max-w-2xl mx-auto mb-4 text-gray-300 text-lg relative z-10">Identidad visual, Branding, Web, Marketing Digital y Producción Audiovisual.</p>
+                        <button onclick="navegar('detalle-creative')" class="relative z-50 btn-dorado px-10 py-4 rounded-full font-black text-azul-premium text-xs uppercase tracking-widest shadow-xl hover:scale-105 transition-transform cursor-pointer border-2 border-transparent hover:border-white">
+    SABER MÁS
+</button>                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <img src="logo-psicologia.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">Psicoterapia & Organización</h3>
+                        <p class="text-gray-600 font-bold">Dr. Roy Chinchilla Mata</p>
+                        <p class="text-gray-600 leading-relaxed max-w-3xl">Psicoterapia clínica y consultoría en clima organizacional y talento humano.</p>
+                        <button onclick="navegar('detalle-psicologia')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4 bg-slate-50 p-12 rounded-[40px] border border-gray-100">
+                        <img src="logo-talento.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">Gestión de Talento</h3>
+                        <p class="text-gray-600 leading-relaxed max-w-3xl">Contratos, reglamentos internos, perfiles de puestos y manuales de procedimientos.</p>
+                        <button onclick="navegar('detalle-talento')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <img src="logo-legal.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">VICHIMA Legal</h3>
+                        <p class="text-gray-600 max-w-3xl">Asesoría en Derecho Notarial, Penal, Laboral, Familia y Bienes Raíces.</p>
+                        <button onclick="navegar('detalle-legal')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4 bg-slate-50 p-12 rounded-[40px] border border-gray-100">
+                        <img src="logo-industrial.png" alt="Logo" class="h-32 object-contain mb-2">
+                        <h3 class="text-3xl font-bold text-azul-premium">Ingeniería Industrial</h3>
+                        <p class="text-gray-600 leading-relaxed max-w-3xl">Análisis y reducción de costos, optimización de procesos y eficiencia operativa.</p>
+                        <button onclick="navegar('detalle-industrial')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 w-full">
+                        <div class="flex flex-col items-center text-center space-y-4 bg-slate-50 p-12 rounded-[40px] border border-gray-100">
+                            <img src="logo-properties.png" alt="Logo" class="h-24 object-contain mb-2">
+                            <h3 class="text-2xl font-bold text-azul-premium">VICHIMA Properties</h3>
+                            <p class="text-gray-600 text-sm">Bienes raíces premium: Villas, playa y montaña.</p>
+                            <button onclick="navegar('detalle-properties')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                        </div>
+                        <div class="flex flex-col items-center text-center space-y-4 bg-slate-50 p-12 rounded-[40px] border border-gray-100">
+                            <img src="logo-escrow.png" alt="Logo" class="h-24 object-contain mb-2">
+                            <h3 class="text-2xl font-bold text-azul-premium">Escrow Services</h3>
+                            <p class="text-gray-600 text-sm">Manejo seguro de fondos para transacciones.</p>
+                           <button onclick="navegar('escrow-final')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>                        
+</div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 w-full">
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <img src="logo-compliance.png" alt="Logo" class="h-24 object-contain mb-2">
+                            <h3 class="text-2xl font-bold text-azul-premium">Compliance Officer</h3>
+                            <p class="text-gray-600 text-sm">Cumplimiento Ley 7786 y normativas SUGEF.</p>
+                            <button onclick="navegar('detalle-compliance')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                        </div>
+                        <div class="flex flex-col items-center text-center space-y-4">
+                            <img src="logo-tramites.png" alt="Logo" class="h-24 object-contain mb-2">
+                            <h3 class="text-2xl font-bold text-azul-premium">Trámites Empresariales</h3>
+                            <p class="text-gray-600 text-sm">Gestoría integral: Municipios, Salud y Bancos.</p>
+                            <button onclick="navegar('detalle-tramites')" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest border-b-2 border-transparent hover:border-dorado-lujo transition-all mt-4">Saber más</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center space-y-4 bg-gray-900 p-12 rounded-[40px] text-white">
+                        <h3 class="text-3xl font-bold">Inversiones & Mercados</h3>
+                        <p class="text-gray-300 leading-relaxed max-w-3xl"><strong>VICHIMA + Tico Trader.</strong> Asesoría financiera para inversión en mercados internacionales.</p>
+                        <button onclick="navegar('detalle-inversiones')" class="btn-dorado px-8 py-2 rounded-full font-bold text-xs uppercase tracking-widest mt-4">Saber más</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+        <div id="view-cafe" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Nuestra Nueva Marca</span>
+                    <h2 class="text-5xl lg:text-7xl font-extrabold text-azul-premium mt-4 mb-4">Café VICHIMA</h2>
+                    <p class="text-2xl font-serif italic text-dorado-lujo">"Sabor que inspira éxito"</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+                    <div class="prose prose-lg text-gray-600 leading-relaxed text-justify">
+                        <p class="mb-6"><strong class="text-azul-premium">En VICHIMA Consultores</strong> creemos en el valor de los proyectos que nacen desde la pasión, el compromiso y las raíces familiares. Por eso, nos enorgullece presentar nuestra marca de café, producida bajo el sello de <strong class="text-dorado-lujo">Aqua y Manto</strong>, un emprendimiento familiar que refleja el amor por la tierra y la calidad en cada grano.</p>
+                        <p class="mb-6">Este café nace en las tierras altas de <strong class="text-azul-premium">Copey de Dota</strong>, una zona reconocida internacionalmente por sus condiciones ideales para el cultivo de cafés de especialidad.</p>
+                        <p class="border-l-4 border-dorado-lujo pl-6 italic">"Detrás de esta iniciativa está la familia Gutiérrez Ureña, quienes, con dedicación y conocimiento transmitido de generación en generación, cuidan cada etapa del proceso: desde la siembra hasta la taza."</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="cuadro-cafe-1.jpg" class="w-full h-48 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-500" alt="Café Vichima 1">
+                        <img src="cuadro-cafe-2.jpg" class="w-full h-48 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-500 mt-8" alt="Café Vichima 2">
+                        <img src="cuadro-cafe-3.png" class="col-span-2 h-64 w-auto mx-auto object-contain hover:scale-105 transition-transform duration-500 my-4" alt="Café Vichima 3">
+                        <img src="cuadro-cafe-4.jpg" class="w-full h-48 object-cover rounded-2xl shadow-md hover:scale-105 transition-transform duration-500 mt-8" alt="Café Vichima 4">
+                    </div>
+                </div>
+
+                <div class="bg-azul-premium text-white p-12 rounded-[40px] text-center mb-24 relative overflow-hidden shadow-2xl">
+                    <div class="relative z-10">
+                        <i data-lucide="award" class="w-16 h-16 text-dorado-lujo mx-auto mb-6"></i>
+                        <h3 class="text-3xl font-bold mb-4">Aqua y Manto: Finca Ganadora</h3>
+                        <p class="text-2xl font-extrabold text-dorado-lujo uppercase tracking-widest mb-6">🏆 Taza de la Excelencia 2021 🏆</p>
+                        <p class="max-w-2xl mx-auto text-gray-300 mb-6">Este café es variedad Catuai • Proceso Miel</p>
+                        <p class="text-sm leading-relaxed max-w-3xl mx-auto">"Representa un legado familiar que conecta con la sostenibilidad, la identidad local y el desarrollo de la economía rural. Cada sorbo es una invitación a compartir nuestra historia y a disfrutar del auténtico sabor de Copey de Dota."</p>
+                    </div>
+                </div>
+
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-extrabold text-azul-premium mb-4">Nuestras Variedades</h3>
+                    <p class="text-gray-500">Origen Costarricense de Altura • Copey de Dota</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-24">
+                    <div class="bg-slate-50 p-8 rounded-[32px] border border-gray-100 hover:border-dorado-lujo transition-all hover:shadow-xl group">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-dorado-lujo mb-6 shadow-sm group-hover:bg-dorado-lujo group-hover:text-white transition-colors">🌱</div>
+                        <h4 class="text-xl font-black text-azul-premium mb-2">CATUAI</h4>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Tradición y Cuerpo</p>
+                        <p class="text-sm text-gray-600 mb-6">Café arábica tradicional, cultivado a 2.000 m.s.n.m. Ideal para un perfil clásico.</p>
+                        <ul class="text-left text-sm space-y-2 text-gray-500 bg-white p-4 rounded-xl">
+                            <li>• <strong>Sabor:</strong> Chocolate y nuez.</li>
+                            <li>• <strong>Cuerpo:</strong> Medio a alto.</li>
+                            <li>• <strong>Acidez:</strong> Suave y balanceada.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-8 rounded-[32px] border border-gray-100 hover:border-dorado-lujo transition-all hover:shadow-xl group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-dorado-lujo text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl">FAVORITO</div>
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-dorado-lujo mb-6 shadow-sm group-hover:bg-dorado-lujo group-hover:text-white transition-colors">☕</div>
+                        <h4 class="text-xl font-black text-azul-premium mb-2">BLEND</h4>
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Equilibrio Perfecto</p>
+                        <p class="text-sm text-gray-600 mb-6">Mezcla artesanal de variedades arábicas. Perfecto para cualquier momento del día.</p>
+                        <ul class="text-left text-sm space-y-2 text-gray-500 bg-white p-4 rounded-xl">
+                            <li>• <strong>Sabor:</strong> Caramelo y frutas maduras.</li>
+                            <li>• <strong>Cuerpo:</strong> Medio.</li>
+                            <li>• <strong>Acidez:</strong> Media y brillante.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 p-8 rounded-[32px] border-2 border-dorado-lujo hover:shadow-2xl transition-all group transform hover:-translate-y-2">
+                        <div class="w-12 h-12 bg-dorado-lujo rounded-full flex items-center justify-center text-white mb-6 shadow-sm">🌸</div>
+                        <h4 class="text-xl font-black text-azul-premium mb-2">GEISHA</h4>
+                        <p class="text-xs font-bold text-dorado-lujo uppercase tracking-widest mb-4">Exclusividad y Elegancia</p>
+                        <p class="text-sm text-gray-600 mb-6">Nuestra joya de especialidad a 2.000 m.s.n.m. Una experiencia sensorial inigualable.</p>
+                        <ul class="text-left text-sm space-y-2 text-gray-500 bg-white p-4 rounded-xl">
+                            <li>• <strong>Sabor:</strong> Jazmín y frutas tropicales.</li>
+                            <li>• <strong>Cuerpo:</strong> Ligero y sedoso.</li>
+                            <li>• <strong>Acidez:</strong> Alta y compleja.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <img src="cuadro-cafe-5.jpg" class="w-full h-64 object-cover rounded-2xl shadow-md hover:brightness-110 transition-all duration-500" alt="Café Vichima 5">
+                    <img src="cuadro-cafe-6.jpg" class="w-full h-64 object-cover rounded-2xl shadow-md hover:brightness-110 transition-all duration-500" alt="Café Vichima 6">
+                    <img src="cuadro-cafe-7.jpg" class="w-full h-64 object-cover rounded-2xl shadow-md hover:brightness-110 transition-all duration-500" alt="Café Vichima 7">
+                    <img src="cuadro-cafe-8.jpg" class="w-full h-64 object-cover rounded-2xl shadow-md hover:brightness-110 transition-all duration-500" alt="Café Vichima 8">
+                </div>
+
+                <div class="text-center mt-20">
+                    <a href="https://wa.me/50663743172?text=Hola,%20me%20interesa%20comprar%20Café%20VICHIMA" class="btn-dorado px-10 py-4 rounded-full font-black uppercase tracking-widest shadow-xl text-sm">
+    Solicitar Pedido
+</a>
+                      
+                </div>
+            </div>
+        </section>
+    </div>
+  <div id="view-oficinas" class="view-section">
+        <section class="pt-48 pb-24 bg-slate-50 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-dorado-lujo/5 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-azul-premium/5 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+                <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Transparencia e Innovación</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-azul-premium mt-4 mb-8">Recorrido Virtual</h2>
+                
+                <p class="max-w-4xl mx-auto text-gray-600 mb-12 text-lg leading-relaxed text-justify md:text-center">
+                    En <strong class="text-azul-premium">VICHIMA Consultores Contables</strong> estamos muy emocionados de compartir con ustedes una nueva forma de conocernos. Sabemos que es importante entender quiénes somos y cómo trabajamos, por eso hemos creado este recorrido virtual. Explore cada rincón de nuestras instalaciones y vea los espacios que hacen de VICHIMA un lugar único.
+                </p>
+
+               <div class="max-w-[500px] mx-auto mb-20 relative group">
+                    <div class="absolute inset-0 bg-azul-premium rounded-[40px] rotate-1 group-hover:rotate-2 transition-transform opacity-20"></div>
+                    <img src="ceo-vichima.jpg" alt="CEO Vichima Consultores" class="relative w-full h-[750px] object-cover rounded-[40px] shadow-2xl border-4 border-white z-10">
+                    <div class="absolute bottom-6 left-6 z-20 bg-white/90 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg">
+                        <p class="text-azul-premium font-bold">Gerencia General VICHIMA</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-10 mb-20 max-w-5xl mx-auto">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:border-dorado-lujo hover:shadow-xl transition-all duration-500 group">
+                        <div class="w-20 h-20 bg-dorado-lujo/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-dorado-lujo transition-colors duration-500">
+                            <i data-lucide="armchair" class="w-10 h-10 text-dorado-lujo group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-azul-premium mb-3">Comodidad</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Visítenos en cualquier momento y desde cualquier lugar, sin salir de su oficina u hogar.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:border-azul-premium hover:shadow-xl transition-all duration-500 group">
+                        <div class="w-20 h-20 bg-azul-premium/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-azul-premium transition-colors duration-500">
+                            <i data-lucide="shield-check" class="w-10 h-10 text-azul-premium group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-azul-premium mb-3">Transparencia</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Conozca nuestras instalaciones y compruebe nuestro compromiso con un ambiente profesional.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:border-dorado-lujo hover:shadow-xl transition-all duration-500 group">
+                        <div class="w-20 h-20 bg-dorado-lujo/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-dorado-lujo transition-colors duration-500">
+                            <i data-lucide="lightbulb" class="w-10 h-10 text-dorado-lujo group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-azul-premium mb-3">Innovación</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Tecnología de punta en nuestros procesos para ofrecerles siempre el mejor servicio.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-12 rounded-[50px] shadow-2xl max-w-4xl mx-auto border-2 border-gray-50 relative overflow-hidden">
+                     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-2 bg-gradient-to-r from-dorado-lujo via-azul-premium to-dorado-lujo"></div>
+                    <p class="mb-10 text-azul-premium font-extrabold text-xl tracking-wide">Para empezar el recorrido, haga clic en el nivel que desea visitar:</p>
+                    <div class="flex flex-col md:flex-row justify-center gap-8">
+                        <a href="https://360.costavirtual.com/show/?m=1kABmypLFGZ&mpu=2815" target="_blank" class="group btn-dorado px-12 py-5 rounded-full font-black uppercase tracking-widest shadow-lg hover:shadow-dorado-lujo/50 hover:scale-105 transition-all flex items-center justify-center gap-3">
+                            <i data-lucide="building-2" class="w-6 h-6 group-hover:animate-bounce"></i>
+                            Primera Planta
+                        </a>
+                        <a href="https://360.costavirtual.com/show/?m=1kABmypLFGZ&sm=1&sr=-3.12,.98&ss=137&sp=-17.18,5.23,8.61" target="_blank" class="group bg-azul-premium text-white hover:bg-azul-oscuro px-12 py-5 rounded-full font-black uppercase tracking-widest shadow-lg hover:shadow-azul-premium/50 hover:scale-105 transition-all flex items-center justify-center gap-3">
+                            <i data-lucide="layers" class="w-6 h-6 group-hover:animate-pulse"></i>
+                            Segunda Planta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+<div id="view-equipo" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-20">
+                    <span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Liderazgo & Experiencia</span>
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-azul-premium mt-4 mb-6">Nuestro Equipo Directivo</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-lg">Profesionales comprometidos con la excelencia, liderando cada área estratégica para garantizar el éxito de su empresa.</p>
+                </div>
+
+<div id="contenedor-equipo" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+    <!-- El sistema cargará los trabajadores aquí automáticamente -->
+</div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-contacto" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16"><span class="text-dorado-lujo font-bold tracking-[0.3em] uppercase text-xs">Estamos para servirle</span><h2 class="text-5xl lg:text-6xl font-extrabold text-azul-premium mt-4">Conversemos.</h2></div>
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-6 space-y-12">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="bg-slate-50 p-8 rounded-[32px] border border-gray-100 shadow-sm hover:shadow-md transition-all"><div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-dorado-lujo mb-4 shadow-sm"><i data-lucide="map-pin" class="w-6 h-6"></i></div><h3 class="font-bold text-azul-premium mb-2">Ubicación</h3><p class="text-xs text-gray-500 leading-relaxed">150m Sur de Ticaflor, Barrio Santa Cecilia.<br>San Isidro del General. San José, Costa Rica.</p></div>
+                            <div class="bg-slate-50 p-8 rounded-[32px] border border-gray-100 shadow-sm hover:shadow-md transition-all"><div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-dorado-lujo mb-4 shadow-sm"><i data-lucide="mail" class="w-6 h-6"></i></div><h3 class="font-bold text-azul-premium mb-2">Correo</h3><a href="mailto:Director@vichimaconsultores.com" class="text-xs text-gray-500 hover:text-dorado-lujo transition-colors break-words">Director@vichimaconsultores.com</a></div>
+                        </div>
+                        <div class="bg-white p-8 md:p-10 rounded-[40px] shadow-xl border border-gray-100"><h3 class="text-2xl font-bold text-azul-premium mb-6">Envíenos un mensaje</h3><form class="space-y-6"><div class="grid md:grid-cols-2 gap-6"><div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-gray-400">Nombre</label><input type="text" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-4 outline-none focus:border-dorado-lujo" placeholder="Su nombre"></div><div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-gray-400">Correo</label><input type="email" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-4 outline-none focus:border-dorado-lujo" placeholder="Email"></div></div><div class="space-y-2"><label class="text-xs font-bold uppercase tracking-widest text-gray-400">Mensaje</label><textarea rows="4" class="w-full bg-slate-50 border border-gray-200 rounded-xl p-4 outline-none focus:border-dorado-lujo" placeholder="¿En qué podemos ayudarle?"></textarea></div><button class="w-full btn-dorado py-4 rounded-xl font-black uppercase tracking-widest text-xs">Enviar Solicitud</button></form></div>
+                    </div>
+                    <div class="lg:col-span-6 space-y-8">
+                        <div class="bg-azul-premium p-10 rounded-[40px] text-white shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-dorado-lujo opacity-10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                            <h3 class="text-2xl font-bold mb-8 flex items-center gap-3"><i data-lucide="phone" class="text-dorado-lujo"></i> Directorio Telefónico</h3>
+                            <div class="grid gap-4 text-sm">
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Auditoría Externa</span><a href="tel:63339572" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6333-9572</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Cuentas Contables</span><a href="tel:61049323" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6104-9323</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Dirección Análisis Financiero</span><a href="tel:71518021" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">7151-8021</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Dirección Contable</span><a href="tel:87087829" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">8708-7829</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Dirección Ejecutiva</span><a href="tel:61820020" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6182-0020</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Escrow</span><a href="tel:63423412" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6342-3412</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Facturación Electrónica</span><a href="tel:61726060" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6172-6060</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Gestión de Talento Humano</span><a href="tel:60121102" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6012-1102</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Ingeniería Industrial</span><a href="tel:63741711" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6374-1711</a></div>
+                                <div class="flex justify-between items-center border-b border-dorado-suave pb-2"><span class="text-gray-300">Recepción</span><a href="tel:63743172" class="font-bold text-dorado-brillante tracking-wider hover:text-white transition-colors">6374-3172</a></div>
+                            </div>
+                        </div>
+                        <div class="h-[300px] w-full rounded-[40px] overflow-hidden shadow-lg border border-gray-100 relative group">
+                            <iframe src="https://maps.google.com/maps?q=Vichima+Consultores+S.A.,+San+Isidro+de+El+General,+Babilonia&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="grayscale hover:grayscale-0 transition-all duration-500"></iframe>
+                            <div class="absolute inset-0 border-[6px] border-white/50 rounded-[40px] pointer-events-none"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+   <div id="view-detalle-academia" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <button onclick="navegar('complementarios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+                </button>
+
+                <div class="text-center mb-16">
+                    <img src="logo-academia.png" alt="Academia" class="h-32 mx-auto object-contain mb-6">
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-azul-premium mb-6">Potenciando Habilidades Empresariales</h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">Cursos, charlas y talleres actualizados sobre crecimiento empresarial en alianza con <strong>FUNDEPOS</strong>.</p>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-12 items-center mb-24">
+                    <div class="md:col-span-4">
+                        <img src="ceo-victor.jpg" alt="Director Victor Chinchilla" class="rounded-[40px] shadow-2xl border-b-8 border-dorado-lujo w-full h-[500px] object-cover">
+                    </div>
+                    <div class="md:col-span-8">
+                        <h3 class="text-3xl font-bold text-azul-premium mb-2">Director Académico</h3>
+                        <p class="text-dorado-lujo font-bold text-xl mb-6">Víctor Chinchilla Mata</p>
+                        <blockquote class="text-gray-600 text-lg italic border-l-4 border-dorado-lujo pl-6 mb-6">
+                            "La formación es el pilar fundamental para el crecimiento. Nuestros programas están diseñados para potenciar la competitividad real de su empresa."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <h3 class="text-3xl font-bold text-azul-premium text-center mb-12">Oferta Académica</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                    <div class="group bg-white rounded-[32px] shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="academia-2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute top-4 right-4 bg-dorado-lujo text-white px-3 py-1 rounded-full text-xs font-bold">Popular</div>
+                        </div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-azul-premium mb-3">Servicio al Cliente</h4>
+                            <p class="text-sm text-gray-500 mb-6">Aprenda a sobresalir de la competencia brindando una asistencia memorable antes, durante y después de la venta.</p>
+                            <a href="https://wa.me/50663743172?text=Info%20Curso%20Servicio" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest flex items-center gap-2">Consultar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <div class="group bg-white rounded-[32px] shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all">
+                        <div class="h-56 overflow-hidden"><img src="academia-3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-azul-premium mb-3">Calidad Total</h4>
+                            <p class="text-sm text-gray-500 mb-6">Construya experiencias de excelencia estructurando todos los puntos de interacción con el cliente.</p>
+                            <a href="https://wa.me/50663743172?text=Info%20Curso%20Calidad" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest flex items-center gap-2">Consultar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <div class="group bg-white rounded-[32px] shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all">
+                        <div class="h-56 overflow-hidden"><img src="academia-4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-azul-premium mb-3">Finanzas Personales</h4>
+                            <p class="text-sm text-gray-500 mb-6">Herramientas clave para la planeación financiera y el resguardo de su patrimonio personal y familiar.</p>
+                            <a href="https://wa.me/50663743172?text=Info%20Curso%20Finanzas" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest flex items-center gap-2">Consultar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <div class="group bg-white rounded-[32px] shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all">
+                        <div class="h-56 overflow-hidden"><img src="academia-5.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-azul-premium mb-3">Trabajo en Equipo</h4>
+                            <p class="text-sm text-gray-500 mb-6">Fomente lealtad, seguridad y autoestima. Mejore el rendimiento cooperando con habilidades individuales.</p>
+                            <a href="https://wa.me/50663743172?text=Info%20Curso%20Equipo" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest flex items-center gap-2">Consultar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <div class="group bg-white rounded-[32px] shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all">
+                        <div class="h-56 overflow-hidden"><img src="academia-6.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-azul-premium mb-3">Liderazgo</h4>
+                            <p class="text-sm text-gray-500 mb-6">Conviértase en un guía capaz de adaptarse y tomar decisiones seguras. Alcance su máximo potencial.</p>
+                            <a href="https://wa.me/50663743172?text=Info%20Curso%20Liderazgo" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest flex items-center gap-2">Consultar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <div class="group bg-white rounded-[32px] shadow-sm hover:shadow-xl border border-gray-100 overflow-hidden transition-all">
+                        <div class="h-56 overflow-hidden"><img src="academia-7.jpg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-8">
+                            <h4 class="text-xl font-bold text-azul-premium mb-3">Ventas Alto Impacto</h4>
+                            <p class="text-sm text-gray-500 mb-6">Estrategias de comercialización para resaltar ante la competencia intensa del mercado actual.</p>
+                            <a href="https://wa.me/50663743172?text=Info%20Curso%20Ventas" class="text-dorado-lujo font-bold text-xs uppercase tracking-widest flex items-center gap-2">Consultar <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-electronica" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <button onclick="navegar('complementarios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2 transition-colors"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <img src="logo-electronica.png" alt="Logo" class="h-24 mb-6">
+                        <h2 class="text-4xl font-extrabold text-azul-premium mb-6">Facturación Cloud Inteligente</h2>
+                        <p class="text-gray-600 text-lg mb-8 text-justify">Más que facturas: es un sistema integral para gestionar inventarios, clientes y cobros en tiempo real. Seguro, rápido y fácil.</p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-dorado-lujo"></i> Facturas Electrónicas Ilimitadas</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-dorado-lujo"></i> Control de Inventarios</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="text-dorado-lujo"></i> Reportes Automáticos</li>
+                        </ul>
+                        <a href="https://wa.me/50661726060" class="btn-dorado px-10 py-3 rounded-full font-bold uppercase tracking-widest text-xs">Solicitar Demo</a>
+                    </div>
+                    <img src="electronica-dashboard.jpg" class="rounded-[40px] shadow-2xl border-4 border-white w-full h-auto object-cover">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-contable" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <img src="logo-contable.png" class="h-28 mx-auto mb-6">
+                <h2 class="text-4xl font-extrabold text-azul-premium mb-6">Contabilidad con Inteligencia Artificial</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto mb-12">Automatización del ciclo contable en <strong>TIEMPO REAL</strong>. Reduzca errores humanos y obtenga datos financieros precisos al instante.</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-8 rounded-3xl"><h3 class="font-bold text-azul-premium mb-2">Automatización AI</h3><p class="text-sm text-gray-500">Procesamiento automático de datos.</p></div>
+                    <div class="bg-slate-50 p-8 rounded-3xl"><h3 class="font-bold text-azul-premium mb-2">Datos Precisos</h3><p class="text-sm text-gray-500">Sin errores de digitación.</p></div>
+                    <div class="bg-slate-50 p-8 rounded-3xl"><h3 class="font-bold text-azul-premium mb-2">Auditoría Real</h3><p class="text-sm text-gray-500">Trazabilidad completa de operaciones.</p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-creative" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <button onclick="navegar('complementarios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <div class="bg-azul-premium rounded-[50px] p-12 text-center text-white mb-16">
+                    <img src="logo-creative.png" class="h-32 mx-auto mb-6 filter brightness-0 invert">
+                    <h2 class="text-4xl font-extrabold mb-4">"Arquitectos de Historias"</h2>
+                    <p class="text-xl text-gray-300">Branding • Web • Marketing Digital • Video 360°</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-azul-premium mb-6">Servicios de Agencia</h3>
+                        <ul class="space-y-4">
+                            <li class="p-4 border rounded-xl font-bold text-gray-700">01. Identidad Visual & Logos</li>
+                            <li class="p-4 border rounded-xl font-bold text-gray-700">02. Desarrollo Web & E-commerce</li>
+                            <li class="p-4 border rounded-xl font-bold text-gray-700">03. Gestión de Redes Sociales</li>
+                            <li class="p-4 border rounded-xl font-bold text-gray-700">04. Producción Audiovisual</li>
+                        </ul>
+                    </div>
+                    <div class="text-center bg-slate-50 p-10 rounded-[40px]">
+                        <div class="w-32 h-32 bg-gray-200 rounded-full mx-auto mb-4 overflow-hidden"><img src="valeria-chinchilla.jpg" class="w-full h-full object-cover"></div>
+                        <h4 class="text-xl font-bold text-azul-premium">Valeria Chinchilla</h4>
+                        <p class="text-xs font-bold text-dorado-lujo uppercase tracking-widest">Productora Ejecutiva</p>
+                        <a href="https://wa.me/71025752" class="mt-6 inline-block w-full bg-azul-premium text-white py-3 rounded-xl font-bold">Iniciar Proyecto</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div> 
+<div id="view-detalle-psicologia" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <button onclick="navegar('complementarios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center md:text-left">
+                        <img src="logo-psicologia.png" class="h-28 mb-6 mx-auto md:mx-0">
+                        <h2 class="text-4xl font-extrabold text-azul-premium mb-4">Salud Mental & Organizacional</h2>
+                        <p class="text-xl font-bold text-dorado-lujo mb-6">Dr. Roy Chinchilla Mata</p>
+                        <p class="text-gray-600 leading-relaxed mb-6">Un enfoque integral para el bienestar humano y empresarial. Atendemos las necesidades emocionales del individuo y potenciamos el clima laboral de las organizaciones.</p>
+                        <ul class="space-y-3 mb-8 text-sm font-bold text-gray-500">
+                            <li>• Psicoterapia Individual, Pareja y Familiar.</li>
+                            <li>• Diagnóstico de Clima Organizacional.</li>
+                            <li>• Talleres de Salud Mental para Empresas.</li>
+                        </ul>
+                        <a href="https://wa.me/50663743172" class="btn-dorado px-8 py-3 rounded-full font-bold text-xs uppercase tracking-widest">Agendar Cita</a>
+                    </div>
+                    <div class="bg-slate-50 rounded-[40px] p-8 h-96 flex items-center justify-center border border-gray-100">
+                        <img src="consultorio.jpg" class="rounded-3xl w-full h-full object-cover shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-talento" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <img src="logo-talento.png" class="h-28 mx-auto mb-6">
+                <h2 class="text-4xl font-extrabold text-azul-premium mb-6">Gestión Estratégica de Talento</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto mb-12">Formalice y optimice la relación con sus colaboradores. Una gestión humana estructurada es la base de una empresa productiva.</p>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="p-6 border rounded-2xl hover:border-dorado-lujo transition-colors"><h4 class="font-bold text-azul-premium">Reclutamiento</h4></div>
+                    <div class="p-6 border rounded-2xl hover:border-dorado-lujo transition-colors"><h4 class="font-bold text-azul-premium">Contratos</h4></div>
+                    <div class="p-6 border rounded-2xl hover:border-dorado-lujo transition-colors"><h4 class="font-bold text-azul-premium">Manuales</h4></div>
+                    <div class="p-6 border rounded-2xl hover:border-dorado-lujo transition-colors"><h4 class="font-bold text-azul-premium">Evaluaciones</h4></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-legal" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+                </button>
+
+                <div class="bg-slate-50 rounded-[50px] p-12 text-center border border-gray-100">
+                    <img src="logo-legal.png" class="h-28 mx-auto mb-6">
+                    <h2 class="text-4xl font-extrabold text-azul-premium mb-2">VICHIMA Legal</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto mb-12">"Excelencia, ética y eficiencia jurídica." Soluciones legales integrales para proteger sus intereses personales y empresariales.</p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <span class="px-6 py-2 bg-white rounded-full shadow-sm text-sm font-bold text-gray-600">Derecho Notarial</span>
+                        <span class="px-6 py-2 bg-white rounded-full shadow-sm text-sm font-bold text-gray-600">Derecho Laboral</span>
+                        <span class="px-6 py-2 bg-white rounded-full shadow-sm text-sm font-bold text-gray-600">Derecho Penal</span>
+                        <span class="px-6 py-2 bg-white rounded-full shadow-sm text-sm font-bold text-gray-600">Familia</span>
+                    </div>
+                    <a href="https://wa.me/50663743172" class="mt-12 inline-block bg-azul-premium text-white px-10 py-3 rounded-full font-bold">Consulta Legal</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="view-detalle-industrial" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <button onclick="navegar('complementarios')" class="mb-8 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <div class="text-center mb-12">
+                    <img src="logo-industrial.png" class="h-28 mx-auto mb-6">
+                    <h2 class="text-4xl font-extrabold text-azul-premium">Ingeniería Industrial</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Eficiencia operativa para maximizar la rentabilidad.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="p-8 border border-gray-100 rounded-3xl shadow-sm hover:shadow-lg transition-all">
+                        <i data-lucide="trending-down" class="w-12 h-12 text-dorado-lujo mx-auto mb-4"></i>
+                        <h4 class="font-bold text-azul-premium mb-2">Reducción de Costos</h4>
+                        <p class="text-xs text-gray-500">Análisis detallado para eliminar desperdicios sin afectar calidad.</p>
+                    </div>
+                    <div class="p-8 border border-gray-100 rounded-3xl shadow-sm hover:shadow-lg transition-all">
+                        <i data-lucide="settings" class="w-12 h-12 text-dorado-lujo mx-auto mb-4"></i>
+                        <h4 class="font-bold text-azul-premium mb-2">Optimización Procesos</h4>
+                        <p class="text-xs text-gray-500">Mejora de flujos de trabajo y tiempos de producción.</p>
+                    </div>
+                    <div class="p-8 border border-gray-100 rounded-3xl shadow-sm hover:shadow-lg transition-all">
+                        <i data-lucide="activity" class="w-12 h-12 text-dorado-lujo mx-auto mb-4"></i>
+                        <h4 class="font-bold text-azul-premium mb-2">Monitoreo KPIs</h4>
+                        <p class="text-xs text-gray-500">Indicadores clave de rendimiento para decisiones basadas en datos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-tramites" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-5xl mx-auto px-6 text-center">
+                <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <img src="logo-tramites.png" class="h-28 mx-auto mb-6">
+                <h2 class="text-4xl font-extrabold text-azul-premium mb-6">Trámites Empresariales</h2>
+                <p class="text-gray-600 text-lg mb-12">Olvídese de la burocracia. Nos encargamos de toda la gestión ante instituciones públicas y privadas para que su empresa operar en regla.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl font-bold text-gray-600">Patentes Municipales</div>
+                    <div class="bg-slate-50 p-4 rounded-xl font-bold text-gray-600">Permisos de Salud</div>
+                    <div class="bg-slate-50 p-4 rounded-xl font-bold text-gray-600">CCSS e INS</div>
+                    <div class="bg-slate-50 p-4 rounded-xl font-bold text-gray-600">Gestiones Bancarias</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-inversiones" class="view-section">
+        <section class="pt-48 pb-24 bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-400 hover:text-white flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                <h2 class="text-4xl font-extrabold mb-6">VICHIMA + Tico Trader</h2>
+                <p class="text-dorado-lujo text-xl font-bold tracking-widest uppercase mb-8">Alianza Estratégica</p>
+                <p class="text-gray-300 max-w-3xl mx-auto mb-12 text-lg">
+                    Acceda a los mercados financieros internacionales con la asesoría experta. Gestión de portafolios, estrategias de inversión y diversificación patrimonial.
+                </p>
+                <a href="https://wa.me/50663743172" class="btn-dorado px-12 py-4 rounded-full font-black uppercase">Solicitar Asesoría Financiera</a>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-detalle-properties" class="view-section">
+    <section class="pt-48 pb-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center"> <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+            </button>
+            
+            <div class="p-8">
+                <img src="logo-properties.png" class="h-32 mx-auto mb-6 object-contain">
+                <h2 class="text-3xl font-extrabold text-azul-premium mb-4">Bienes Raíces Premium</h2>
+                <p class="text-gray-600 mb-8 leading-relaxed">Venta y alquiler de propiedades exclusivas en Costa Rica. Villas de lujo frente al mar, fincas de montaña y terrenos comerciales.</p>
+                
+                <a href="https://wa.me/50663743172?text=Hola,%20quisiera%20ver%20el%20catálogo%20de%20propiedades" class="btn-dorado px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest shadow-lg inline-flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Ver Catálogo
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+    <div id="view-detalle-escrow" class="view-section"><script>if(document.getElementById('view-detalle-escrow').classList.contains('active')) navegar('detalle-properties');</script></div>
+
+<div id="view-detalle-compliance" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                
+                <div class="text-center mb-12">
+                    <img src="logo-compliance.png" class="h-28 mx-auto mb-6">
+                    <h2 class="text-4xl font-extrabold text-azul-premium mb-2">Oficialía de Cumplimiento</h2>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-12 items-start">
+                    <div class="md:col-span-7">
+                        <p class="text-gray-600 text-lg mb-6 leading-relaxed text-center md:text-left">
+                            En un entorno donde el riesgo financiero y regulatorio crece cada día, no basta con cumplir... <strong class="text-azul-premium">hay que anticiparse.</strong>
+                        </p>
+                        <p class="text-gray-600 text-lg mb-8 leading-relaxed text-center md:text-left">
+                            En <strong>VICHIMA Consultores S.A.</strong> contamos con un Oficial de Cumplimiento especializado, alineado con la normativa de SUGEF, que garantiza que cada operación de nuestros clientes esté protegida, supervisada y respaldada bajo los más altos estándares.
+                        </p>
+
+                        <div class="bg-slate-50 p-8 rounded-3xl border border-gray-100 text-left mb-8 shadow-sm">
+                            <p class="text-azul-premium font-bold mb-4 flex items-start gap-3"><span class="text-xl">💼</span> <span>Esto no es solo cumplimiento... es seguridad, reputación y continuidad empresarial.</span></p>
+                            <p class="text-gray-600 text-sm mb-4 pl-8">Las empresas que entienden esto no buscan solo contadores... buscan aliados estratégicos que las protejan y las impulsen.</p>
+                            <p class="text-dorado-lujo font-bold flex items-start gap-3"><span class="text-xl">👉</span> <span>En VICHIMA convertimos el cumplimiento en una verdadera ventaja competitiva.</span></p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-3xl border border-gray-100 text-left shadow-sm">
+                            <ul class="space-y-4">
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-dorado-lujo flex-shrink-0"></i> <span class="text-gray-600 text-sm font-bold">Auditorías de Cumplimiento.</span></li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-dorado-lujo flex-shrink-0"></i> <span class="text-gray-600 text-sm font-bold">Manuales de Prevención de Lavado de Dinero.</span></li>
+                                <li class="flex items-center gap-3"><i data-lucide="check-circle" class="text-dorado-lujo flex-shrink-0"></i> <span class="text-gray-600 text-sm font-bold">Capacitación y Debida Diligencia.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-5 text-center bg-slate-50 p-10 rounded-[40px] border border-gray-100 shadow-sm hover:shadow-xl transition-all group">
+                        <div class="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white shadow-lg">
+                            <img src="equipo-yendry.jpg" alt="Yendry Mena Abarca" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="text-2xl font-bold text-azul-premium mb-2">Yendry Mena Abarca</h4>
+                        <p class="text-xs font-bold text-dorado-lujo uppercase tracking-widest mb-6">👩‍💼 Oficial de Cumplimiento</p>
+
+                        <div class="text-left bg-white p-6 rounded-2xl border border-gray-100 mb-8 shadow-sm">
+                            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4 text-center">Certificaciones</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-azul-premium font-bold text-sm leading-tight mb-1">Especialista en Prevención de LC/FT</p>
+                                    <p class="text-xs text-gray-500">Miño Consultores </p>
+                                </div>
+                                <div class="w-full h-px bg-gray-100"></div>
+                                <div>
+                                    <p class="text-azul-premium font-bold text-sm leading-tight mb-1">Especialista en Prevención de Legitimación de Capitales</p>
+                                    <p class="text-xs text-gray-500">Universidad FUNDEPOS (Aprobado)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/50663743172" class="inline-block w-full btn-dorado py-4 rounded-xl font-black uppercase tracking-widest text-xs shadow-md">
+                            Contactar Asesora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+  
+
+<div id="view-international" class="view-section">
+        <section class="pt-48 pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                
+                <div class="text-center mb-16">
+                    <span class="bg-azul-premium text-white px-4 py-1 rounded-full text-xs font-bold tracking-[0.2em] uppercase shadow-lg">Nueva Sede</span>
+                    <h2 class="text-4xl lg:text-6xl font-extrabold text-azul-premium mt-6 mb-2">VICHIMA International Consultants</h2>
+                    <p class="text-3xl font-serif italic text-dorado-lujo">Orlando, FLORIDA</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                    <div class="space-y-8 text-left">
+                        <div class="border-l-4 border-dorado-lujo pl-6">
+                            <h3 class="text-2xl font-bold text-azul-premium mb-4">VICHIMA Consultores se expande internacionalmente.</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Inauguramos nuestra nueva oficina en <strong class="text-azul-premium">Orlando, Florida</strong>, un paso estratégico que nos permite fortalecer nuestra presencia en el mercado global y ofrecer un servicio aún más cercano y especializado a nuestros clientes internacionales.
+                            </p>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">
+                            Con este crecimiento, reafirmamos nuestro compromiso con la excelencia, la innovación y el desarrollo financiero. 
+                            <br><span class="text-dorado-lujo font-bold italic">¡Gracias por ser parte de esta evolución! Seguimos avanzando juntos.</span>
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="group relative overflow-hidden rounded-[30px] shadow-xl h-80">
+                            <img src="florida-entrada.jpg" alt="Entrada Oficinas Florida" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-azul-premium/90 to-transparent p-6 pt-12">
+                                <p class="text-white text-xs font-bold uppercase tracking-widest">Nuestras Oficinas</p>
+                            </div>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-[30px] shadow-xl h-80 mt-12">
+                            <img src="florida-ceo.jpg" alt="CEO en Florida" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-dorado-lujo/90 to-transparent p-6 pt-12">
+                                <p class="text-white text-xs font-bold uppercase tracking-widest">Nuestro CEO</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 rounded-[50px] p-12 lg:p-20 mb-24 border border-gray-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-dorado-lujo opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                    
+                    <div class="relative z-10 text-center max-w-4xl mx-auto">
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-md">
+                            <i data-lucide="scale" class="w-10 h-10 text-dorado-lujo"></i>
+                        </div>
+                        <h3 class="text-3xl lg:text-4xl font-bold text-azul-premium mb-6">Presencia Internacional y Compromiso Legal</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                            En <strong class="text-azul-premium">VICHIMA Consultores Contables</strong> damos un paso más hacia la excelencia. Desde <span class="text-dorado-lujo font-bold">febrero de 2025</span>, nuestra firma cuenta con el registro oficial como <strong class="text-azul-premium">VICHIMA International Consultants LLC</strong> en el estado de Florida, Estados Unidos.
+                        </p>
+                        <p class="text-gray-500 text-sm italic">
+                            "Este nuevo capítulo nos permite brindar servicios contables y financieros con respaldo legal tanto a nivel nacional como internacional, manteniendo siempre nuestra esencia: atención personalizada, confianza y soluciones efectivas."
+                        </p>
+                    </div>
+                </div>
+<h3 class="text-2xl font-bold text-azul-premium mb-8 pl-4 border-l-4 border-dorado-lujo">Respaldo Corporativo</h3>
+                <div class="grid md:grid-cols-2 gap-8 mb-20">
+                    
+                    <div class="group relative rounded-[20px] overflow-hidden shadow-lg h-64 border border-gray-100">
+                        <img src="florida-edificio.jpg" alt="Edificio Lake Nona" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-azul-premium/90 to-transparent p-4 pt-8">
+                            <p class="text-white text-xs font-bold uppercase tracking-widest">Sede Lake Nona</p>
+                        </div>
+                    </div>
+
+                    <div class="group relative rounded-[20px] overflow-hidden shadow-lg h-[500px] border border-gray-100 bg-slate-50 flex items-center justify-center p-6">
+                        <img src="florida-documento.jpg" alt="Registro LLC" class="w-full h-full object-contain shadow-md group-hover:scale-105 transition-transform duration-700 bg-white">
+                        <div class="absolute bottom-0 left-0 w-full bg-white/95 border-t border-gray-100 p-3 text-center">
+                             <p class="text-azul-premium text-xs font-bold uppercase tracking-widest">Registro Oficial LLC</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h3 class="text-2xl font-bold text-azul-premium mb-8 pl-4 border-l-4 border-dorado-lujo">Espacios Ejecutivos</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-24">
+                    
+                    <div class="rounded-xl overflow-hidden shadow-md h-40 border border-gray-100 group cursor-pointer hover:shadow-xl transition-all">
+                        <img src="florida-h1.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden shadow-md h-40 border border-gray-100 group cursor-pointer hover:shadow-xl transition-all">
+                        <img src="florida-h2.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden shadow-md h-40 border border-gray-100 group cursor-pointer hover:shadow-xl transition-all">
+                        <img src="florida-h3.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                    <div class="rounded-xl overflow-hidden shadow-md h-40 border border-gray-100 group cursor-pointer hover:shadow-xl transition-all">
+                        <img src="florida-h4.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+
+                </div>
+               <div class="mt-24 mb-12">
+                    <h3 class="text-2xl font-bold text-azul-premium mb-8 pl-4 border-l-4 border-dorado-lujo">Ubicación Estratégica</h3>
+                    <div class="w-full h-[450px] rounded-[40px] overflow-hidden shadow-2xl border-4 border-white relative group">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            style="border:0" 
+                            src="https://maps.google.com/maps?q=Regus%20Orlando%20Lake%20Nona%20Center%2C%206900%20Tavistock%20Lakes%20Blvd%20Southeast%20Orlando%2C%20Suite%20400%2C%20Orlando%2C%20FL%2032827&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            allowfullscreen 
+                            class="grayscale group-hover:grayscale-0 transition-all duration-700">
+                        </iframe>
+                        
+                        <div class="absolute bottom-6 left-6 bg-white/95 backdrop-blur px-6 py-4 rounded-2xl shadow-lg max-w-xs border border-gray-100 hidden md:block">
+                            <p class="font-bold text-azul-premium text-sm uppercase tracking-wider mb-1">Lake Nona Center</p>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                6900 Tavistock Lakes Blvd, Suite 400.<br>
+                                Orlando, FL 32827, USA.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-16 px-4">
+    <a href="https://wa.me/50663743172" class="btn-dorado inline-flex items-center justify-center w-full md:w-auto px-4 md:px-12 py-4 rounded-full font-black uppercase tracking-normal md:tracking-widest shadow-xl hover:scale-105 transition-transform text-xs md:text-base whitespace-normal md:whitespace-nowrap">
+        Contactar Sede Internacional
+    </a>
+</div>
+            </div>
+        </section>
+    </div>
+<div id="view-escrow-final" class="view-section">
+    <section class="pt-48 pb-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <button onclick="navegar('complementarios')" class="absolute left-6 text-sm font-bold text-gray-500 hover:text-dorado-lujo flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+            </button>
+            
+            <img src="logo-escrow.png" class="h-32 mx-auto mb-6 object-contain">
+            <h2 class="text-4xl font-extrabold text-azul-premium mb-6">Servicios de Custodia (Escrow)</h2>
+            
+            <p class="text-gray-600 text-lg mb-12 leading-relaxed">
+                Brindamos seguridad jurídica y financiera en sus transacciones. Actuamos como un tercero neutral para custodiar fondos.
+            </p>
+
+            <div class="bg-slate-50 p-10 rounded-[40px] border border-gray-100 text-left mx-auto max-w-2xl shadow-sm">
+                <h3 class="text-xl font-bold text-azul-premium mb-6 border-b border-gray-200 pb-4">Nuestros Servicios:</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="shield-check" class="text-dorado-lujo w-6 h-6 flex-shrink-0"></i>
+                        <span class="text-gray-600">Custodia de fondos inmobiliarios.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="shield-check" class="text-dorado-lujo w-6 h-6 flex-shrink-0"></i>
+                        <span class="text-gray-600">Pagos a proveedores y contratistas.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="shield-check" class="text-dorado-lujo w-6 h-6 flex-shrink-0"></i>
+                        <span class="text-gray-600">Cumplimiento SUGEF y Ley 7786.</span>
+                    </li>
+                </ul>
+                <div class="mt-10 text-center">
+                    <a href="https://wa.me/50663743172?text=Hola,%20solicito%20información%20de%20Escrow" target="_blank" class="btn-dorado px-10 py-4 rounded-full font-bold uppercase tracking-widest text-xs shadow-lg inline-block">Solicitar Servicio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<footer class="py-12 bg-white border-t border-gray-100"><div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-[10px] font-bold uppercase tracking-widest"><p class="text-azul-premium">© 2026 Vichima Consultores S.A.</p><p class="text-gray-400">Ingeniería: <span class="text-dorado-lujo">NovaWeb Studio</span></p></div></footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- 1. MOTOR DE ANIMACIONES (MODO REPETICIÓN) ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                // Si entra en pantalla: APARECE
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('scroll-active');
+                } 
+                // Si sale de pantalla: DESAPARECE (Para que se anime otra vez luego)
+                else {
+                    entry.target.classList.remove('scroll-active');
+                }
+            });
+        }, { threshold: 0.1 }); // Se activa al ver el 10%
+
+        function prepararAnimaciones() {
+            // Buscamos elementos para animar
+            const elementos = document.querySelectorAll('.premium-card, .value-card, .bg-slate-50, .bg-azul-premium, .faq-item, img');
+            const titulos = document.querySelectorAll('h2, h3');
+
+            // 1. Asignar lados (Izquierda / Derecha)
+            elementos.forEach((el, index) => {
+                el.classList.add('scroll-item');
+                
+                // Pares a la izquierda, Impares a la derecha
+                if (index % 2 === 0) {
+                    el.classList.add('from-left');
+                } else {
+                    el.classList.add('from-right');
+                }
+                observer.observe(el);
+            });
+
+            // 2. Títulos desde abajo
+            titulos.forEach(el => {
+                el.classList.add('scroll-item', 'from-bottom');
+                observer.observe(el);
+            });
+        }
+
+        // --- 2. FUNCIONES ORIGINALES ---
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('menu-active'); }
+        
+        function toggleFaq(element) { 
+            const isActive = element.classList.contains('active'); 
+            document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active')); 
+            if (!isActive) element.classList.add('active'); 
+        }
+        
+        function animateCounters() { 
+            const counters = document.querySelectorAll('.counter'); 
+            counters.forEach(counter => { 
+                counter.innerText = '0'; 
+                const target = +counter.getAttribute('data-target'); 
+                const duration = 2000; 
+                const startTime = performance.now(); 
+                const updateCount = (currentTime) => { 
+                    const elapsed = currentTime - startTime; 
+                    const progress = Math.min(elapsed / duration, 1); 
+                    const currentVal = Math.floor(progress * target); 
+                    counter.innerText = currentVal; 
+                    if (progress < 1) { requestAnimationFrame(updateCount); } 
+                    else { counter.innerText = target; } 
+                }; 
+                requestAnimationFrame(updateCount); 
+            }); 
+        }
+
+        // --- 3. NAVEGACIÓN ---
+        function navegar(seccionId, ancla = null) { 
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active')); 
+            
+            const destino = document.getElementById('view-' + seccionId); 
+            if(destino) { 
+                destino.classList.add('active'); 
+                if(seccionId === 'inicio') animateCounters(); 
+                
+                // Reiniciar animaciones al cambiar de pestaña
+                setTimeout(() => {
+                    window.scrollTo(0, 0); 
+                    prepararAnimaciones(); 
+                }, 50);
+            } 
+            
+            if(ancla) { 
+                setTimeout(() => { 
+                    const el = document.getElementById(ancla); 
+                    if(el) window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' }); 
+                }, 100); 
+            } else if (!destino) {
+                window.scrollTo(0, 0);
+            }
+            
+            document.getElementById('mobile-menu').classList.remove('menu-active'); 
+        }
+
+        // --- 4. ARRANQUE ---
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCounters();
+            prepararAnimaciones();
+        });
+
+    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "Vichima Consultores S.A.",
+  "image": "https://vichimaconsultorescr.com/logo.png",
+  "@id": "https://vichimaconsultorescr.com",
+  "url": "https://vichimaconsultorescr.com",
+  "telephone": "+50663743172",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "150m Sur de Ticaflor, Barrio Santa Cecilia",
+    "addressLocality": "San Isidro de El General",
+    "addressRegion": "San José",
+    "postalCode": "11901",
+    "addressCountry": "CR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 9.3732,
+    "longitude": -83.7052
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "08:00",
+    "closes": "17:00"
+  },
+  "priceRange": "$$"
+}
+</script>
+
+     <script>
+  fetch('/equipo.json')
+    .then(response => {
+        if(!response.ok) throw new Error("Aún no hay datos");
+        return response.json();
+    })
+    .then(data => {
+      if(data.empleados && data.empleados.length > 0) {
+        const contenedor = document.getElementById('contenedor-equipo');
+        contenedor.innerHTML = ''; // Limpiamos el contenedor
+        
+        data.empleados.forEach(emp => {
+          contenedor.innerHTML += `
+            <div class="group bg-white p-8 rounded-[30px] border border-gray-100 shadow-sm hover:shadow-2xl transition-all text-center hover:-translate-y-2">
+                <div class="w-36 h-36 mx-auto mb-6 rounded-full overflow-hidden border-4 border-slate-50 group-hover:border-dorado-lujo transition-all shadow-lg">
+                    <img src="${emp.foto}" alt="${emp.nombre}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <h4 class="text-xl font-bold text-azul-premium mb-2">${emp.nombre}</h4>
+                <p class="text-xs font-bold text-dorado-lujo uppercase tracking-widest">${emp.puesto}</p>
+            </div>
+          `;
+        });
+      }
+    })
+    .catch(error => console.log("Cargando plantilla base..."));
+</script>  
+</body>
+</html>

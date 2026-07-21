@@ -1,0 +1,22 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+
+collections:
+  - name: "datos_sitio"
+    label: "Panel de Edición"
+    files:
+      - label: "Equipo de Trabajo"
+        name: "equipo"
+        file: "equipo.json"
+        fields:
+          - label: "Trabajadores"
+            name: "empleados"
+            widget: "list"
+            fields:
+              - {label: "Nombre Completo", name: "nombre", widget: "string"}
+              - {label: "Puesto", name: "puesto", widget: "string"}
+              - {label: "Foto", name: "foto", widget: "image"}
